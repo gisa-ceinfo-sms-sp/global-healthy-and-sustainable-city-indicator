@@ -255,9 +255,25 @@
                 justify-content: center;
                 cursor: pointer;
             }
+            /* Todos os três itens iniciam contraídos por padrão */
             .sidebar-section-content {
-                display: block;
+                display: none;
                 margin-top: 6px;
+            }
+
+            /* Estilo dos Mapas-Base e Seletores */
+            .basemap-option {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                font-size: 11.5px;
+                color: #334155;
+                padding: 4px 6px;
+                cursor: pointer;
+                border-radius: 4px;
+            }
+            .basemap-option:hover {
+                background: #f8fafc;
             }
 
             /* Estilo das Abas (Tabs) para o GeoSampa */
@@ -593,7 +609,7 @@
                 <div id="ubs-suggestions"></div>
             </div>
 
-            <!-- PAINEL DE CONTROLE UNIFICADO (LATERAL DIREITO) COM SEÇÕES EM ACORDEÃO INDEPENDENTE -->
+            <!-- PAINEL DE CONTROLE UNIFICADO (LATERAL DIREITO) -->
             <div id="control-sidebar">
                 <div class="sidebar-header" id="sidebar-drag-handle">
                     <h3 class="sidebar-title">
@@ -604,22 +620,43 @@
 
                 <div class="sidebar-body" id="sidebar-body-content">
                     
-                    <!-- SEÇÃO 1: INDICADORES E UNIDADES DA SAÚDE (COM BOTÃO + / -) -->
+                    <!-- SEÇÃO 1: MAPAS-BASE (1º ITEM, INICIA CONTRAÍDO) -->
+                    <div class="sidebar-section">
+                        <div class="sidebar-section-header" id="toggle-section-basemap">
+                            <span>Mapas-Base</span>
+                            <button type="button" class="section-collapse-btn" id="btn-collapse-basemap">+</button>
+                        </div>
+                        <div class="sidebar-section-content" id="content-section-basemap">
+                            <div style="display: flex; flex-direction: column; gap: 4px;">
+                                <label class="basemap-option">
+                                    <input type="radio" name="basemap-radio" value="carto-light" checked> CARTO Positron (Claro)
+                                </label>
+                                <label class="basemap-option">
+                                    <input type="radio" name="basemap-radio" value="osm"> OpenStreetMap Padrão
+                                </label>
+                                <label class="basemap-option">
+                                    <input type="radio" name="basemap-radio" value="carto-dark"> CARTO Dark (Escuro)
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SEÇÃO 2: INDICADORES E UNIDADES DA SAÚDE (2º ITEM, INICIA CONTRAÍDO) -->
                     <div class="sidebar-section">
                         <div class="sidebar-section-header" id="toggle-section-local">
                             <span>Indicadores e unidades territoriais da Saúde</span>
-                            <button type="button" class="section-collapse-btn" id="btn-collapse-local" aria-expanded="false" >+</button>
+                            <button type="button" class="section-collapse-btn" id="btn-collapse-local">+</button>
                         </div>
                         <div class="sidebar-section-content" id="content-section-local">
                             <div id="local-layers-list"></div>
                         </div>
                     </div>
 
-                    <!-- SEÇÃO 2: CAMADAS DO GEOSAMPA (WMS) COM ABAS E BOTÃO + / - -->
+                    <!-- SEÇÃO 3: CAMADAS DO GEOSAMPA (3º ITEM, INICIA CONTRAÍDO) -->
                     <div class="sidebar-section">
                         <div class="sidebar-section-header" id="toggle-section-geosampa">
                             <span>GeoSampa (WMS)</span>
-                            <button type="button" class="section-collapse-btn" id="btn-collapse-geosampa" aria-expanded="false" >+</button>
+                            <button type="button" class="section-collapse-btn" id="btn-collapse-geosampa">+</button>
                         </div>
                         <div class="sidebar-section-content" id="content-section-geosampa">
                             <!-- Botões de Abas -->
@@ -875,6 +912,42 @@
         <!-- Scripts de Customização: Busca UBS, Painel "i", Legendas e Integração WMS GeoSampa -->
         <script>
             window.addEventListener('load', function() {
+                // ==========================================
+                // 0. RESTAURAÇÃO DOS MAPAS-BASE DO PROJETO
+                // ==========================================
+                if (typeof map !== 'undefined') {
+                    var layersArray = map.getLayers().getArray();
+                    var osmLayer = null;
+                    var cartoLightLayer = null;
+                    var cartoDarkLayer = null;
+
+                    layersArray.forEach(function(lyr) {
+                        var title = lyr.get('title');
+                        if (title) {
+                            var tLower = title.toLowerCase();
+                            if (tLower.indexOf('openstreetmap') !== -1 || tLower.indexOf('osm') !== -1) {
+                                osmLayer = lyr;
+                            } else if (tLower.indexOf('carto') !== -1 || tLower.indexOf('positron') !== -1 || tLower.indexOf('light') !== -1) {
+                                cartoLightLayer = lyr;
+                            } else if (tLower.indexOf('dark') !== -1) {
+                                cartoDarkLayer = lyr;
+                            }
+                        }
+                    });
+
+                    if (!cartoLightLayer && layersArray.length > 0) cartoLightLayer = layersArray[0];
+
+                    var radios = document.querySelectorAll('input[name="basemap-radio"]');
+                    radios.forEach(function(radio) {
+                        radio.addEventListener('change', function() {
+                            var val = this.value;
+                            if (cartoLightLayer) cartoLightLayer.setVisible(val === 'carto-light');
+                            if (osmLayer) osmLayer.setVisible(val === 'osm');
+                            if (cartoDarkLayer) cartoDarkLayer.setVisible(val === 'carto-dark');
+                        });
+                    });
+                }
+
                 // ==========================================
                 // 1. CONTROLE DO PAINEL DE INFORMAÇÕES ("i")
                 // ==========================================
@@ -1170,41 +1243,30 @@
                 }
 
                 // ==========================================
-                // 4. ACORDEÕES INTERNOS PARA AS DUAS SEÇÕES DA BARRA LATERAL
+                // 4. ACORDEÕES INTERNOS INDEPENDENTES (TODOS CONTRAÍDOS POR PADRÃO)
                 // ==========================================
-                var toggleLocal = document.getElementById('toggle-section-local');
-                var contentLocal = document.getElementById('content-section-local');
-                var btnLocal = document.getElementById('btn-collapse-local');
+                function setupAccordion(toggleId, contentId, btnId) {
+                    var toggleEl = document.getElementById(toggleId);
+                    var contentEl = document.getElementById(contentId);
+                    var btnEl = document.getElementById(btnId);
 
-                if (toggleLocal && contentLocal && btnLocal) {
-                    toggleLocal.addEventListener('click', function(e) {
-                        e.preventDefault();
-                        if (contentLocal.style.display === 'none') {
-                            contentLocal.style.display = 'block';
-                            btnLocal.innerText = '-';
-                        } else {
-                            contentLocal.style.display = 'none';
-                            btnLocal.innerText = '+';
-                        }
-                    });
+                    if (toggleEl && contentEl && btnEl) {
+                        toggleEl.addEventListener('click', function(e) {
+                            e.preventDefault();
+                            if (contentEl.style.display === 'none') {
+                                contentEl.style.display = 'block';
+                                btnEl.innerText = '-';
+                            } else {
+                                contentEl.style.display = 'none';
+                                btnEl.innerText = '+';
+                            }
+                        });
+                    }
                 }
 
-                var toggleGeosampa = document.getElementById('toggle-section-geosampa');
-                var contentGeosampa = document.getElementById('content-section-geosampa');
-                var btnGeosampa = document.getElementById('btn-collapse-geosampa');
-
-                if (toggleGeosampa && contentGeosampa && btnGeosampa) {
-                    toggleGeosampa.addEventListener('click', function(e) {
-                        e.preventDefault();
-                        if (contentGeosampa.style.display === 'none') {
-                            contentGeosampa.style.display = 'block';
-                            btnGeosampa.innerText = '-';
-                        } else {
-                            contentGeosampa.style.display = 'none';
-                            btnGeosampa.innerText = '+';
-                        }
-                    });
-                }
+                setupAccordion('toggle-section-basemap', 'content-section-basemap', 'btn-collapse-basemap');
+                setupAccordion('toggle-section-local', 'content-section-local', 'btn-collapse-local');
+                setupAccordion('toggle-section-geosampa', 'content-section-geosampa', 'btn-collapse-geosampa');
 
                 // ==========================================
                 // 5. ABAS (TABS) DO GEOSAMPA
