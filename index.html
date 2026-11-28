@@ -201,13 +201,11 @@
                 box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
                 transition: all 0.25s ease;
             }
-            /* Estado Expandido do Painel "i" */
             #custom-info-panel.expanded {
                 width: 480px;
                 max-height: 72vh;
                 overflow-y: auto;
             }
-            /* Estado Minimizado do Painel "i" (Transforma-se em botão circular perfeito) */
             #custom-info-panel.minimized {
                 width: 36px;
                 height: 36px;
@@ -313,7 +311,7 @@
                 position: absolute;
                 top: 8px;
                 right: 8px;
-                width: 320px;
+                width: 325px;
                 max-height: calc(100vh - 125px);
                 background: rgba(255, 255, 255, 0.98);
                 border: 1px solid #cbd5e1;
@@ -415,20 +413,21 @@
                 background: #f8fafc;
             }
 
-            /* Estilo das Abas (Tabs) para o GeoSampa */
+            /* Estilo das Abas (Tabs) do GeoSampa em Múltiplas Linhas */
             .geosampa-tabs {
                 display: flex;
+                flex-wrap: wrap;
                 gap: 2px;
                 margin-bottom: 6px;
                 background: #f1f5f9;
-                padding: 2px;
+                padding: 3px;
                 border-radius: 4px;
             }
             .geosampa-tab-btn {
-                flex: 1;
+                flex: 1 1 30%;
                 background: transparent;
                 border: none;
-                padding: 5px 2px;
+                padding: 4px 2px;
                 font-size: 10px;
                 font-weight: 600;
                 color: #64748b;
@@ -787,15 +786,19 @@
                                 (<a href="https://metadados.geosampa.prefeitura.sp.gov.br/geonetwork/srv/por/catalog.search;jsessionid=E912887B4376D33A8435826D50B88666#/metadata/5d973631-65e5-447d-ab38-e5fb6b07a67b" target="_blank" rel="noopener noreferrer">Metadados Cicloviária</a>)
                             </li>
                             <li style="margin-bottom: 4px;">
-                                <strong>Esporte, Lazer e Parques:</strong> Centros esportivos, clubes, estádios, parques e praças públicas. 
+                                <strong>Esporte e Lazer / Áreas Verdes:</strong> Centros esportivos, clubes, estádios, parques e praças públicas. 
                                 (<a href="https://metadados.geosampa.prefeitura.sp.gov.br/geonetwork/srv/por/catalog.search#/search?any=esporte" target="_blank" rel="noopener noreferrer">Metadados Esporte</a>)
                             </li>
                             <li style="margin-bottom: 4px;">
                                 <strong>Abastecimento e Alimentos:</strong> Feiras livres, sacolões, mercados municipais e unidades Bom Prato. 
                                 (<a href="https://metadados.geosampa.prefeitura.sp.gov.br/geonetwork/srv/por/catalog.search#/search?any=abastecimento" target="_blank" rel="noopener noreferrer">Metadados Abastecimento</a>)
                             </li>
+                            <li style="margin-bottom: 4px;">
+                                <strong>Mobilidade e Trânsito (CET):</strong> Classificação viária, acidentes, corredores de ônibus e rodízio municipal.
+                                (<a href="https://metadados.geosampa.prefeitura.sp.gov.br/geonetwork/srv/por/catalog.search#/search?any=cet" target="_blank" rel="noopener noreferrer">Metadados Mobilidade</a>)
+                            </li>
                             <li>
-                                <strong>Vulnerabilidade e Habitação (IPVS e Assentamentos):</strong> Mapeamento do IPVS, favelas, cortiços e loteamentos irregulares. 
+                                <strong>Vulnerabilidades e Riscos:</strong> IPVS, áreas de risco geológico, manchas de inundação e risco hidrológico. 
                                 (<a href="https://metadados.geosampa.prefeitura.sp.gov.br/geonetwork/srv/por/catalog.search#/search?any=vulnerabilidade" target="_blank" rel="noopener noreferrer">Metadados Vulnerabilidade</a>)
                             </li>
                         </ul>
@@ -853,13 +856,15 @@
                             <button type="button" class="section-collapse-btn" id="btn-collapse-geosampa">+</button>
                         </div>
                         <div class="sidebar-section-content" id="content-section-geosampa">
-                            <!-- Botões de Abas -->
+                            <!-- Abas do GeoSampa em Múltiplas Linhas -->
                             <div class="geosampa-tabs">
                                 <button type="button" class="geosampa-tab-btn active" data-tab="tab-saude">Saúde</button>
                                 <button type="button" class="geosampa-tab-btn" data-tab="tab-esporte">Esporte</button>
                                 <button type="button" class="geosampa-tab-btn" data-tab="tab-mobilidade">Mobilidade</button>
                                 <button type="button" class="geosampa-tab-btn" data-tab="tab-alimentos">Alimentos</button>
                                 <button type="button" class="geosampa-tab-btn" data-tab="tab-habitacao">Habitação</button>
+                                <button type="button" class="geosampa-tab-btn" data-tab="tab-vulnerabilidade">Vulnerabilidade</button>
+                                <button type="button" class="geosampa-tab-btn" data-tab="tab-verde">Áreas Verdes</button>
                             </div>
 
                             <!-- Conteúdo da Aba: Saúde -->
@@ -884,19 +889,20 @@
                                     <option value="geoportal:equipamento_esporte_clubesdacomunidade">Clubes da Comunidade</option>
                                     <option value="geoportal:equipamento_esporte_estadios">Estádios</option>
                                     <option value="geoportal:equipamento_esporte_outros">Esporte - Outros</option>
-                                    <option value="geoportal:pde_parque_municipal">Parques Municipais</option>
-                                    <option value="geoportal:GEOSAMPA_cadparcs_parque_unidade_conservacao">Parques e Unidades de Conservação</option>
-                                    <option value="geoportal:GEOSAMPA_v_praca_largo">Praças e Largos</option>
                                 </select>
                             </div>
 
-                            <!-- Conteúdo da Aba: Caminhabilidade e Mobilidade -->
+                            <!-- Conteúdo da Aba: Mobilidade (CET) -->
                             <div id="tab-mobilidade" class="geosampa-tab-content">
                                 <select id="geosampa-select-mobilidade" class="geosampa-layer-select">
                                     <option value="">-- Selecione Mobilidade --</option>
                                     <option value="geoportal:via_bicicleta">Rede Cicloviária</option>
                                     <option value="geoportal:bicicletario_paraciclo">Bicicletários e Paraciclos</option>
                                     <option value="geoportal:calcada">Calçadas</option>
+                                    <option value="geoportal:classificacao_viaria_cet">Classificação Viária (CET)</option>
+                                    <option value="geoportal:acidente_cet">Acidentes de Trânsito (CET)</option>
+                                    <option value="geoportal:corredor_onibus">Corredores de Ônibus</option>
+                                    <option value="geoportal:rodizio_municipal">Rodízio Municipal</option>
                                 </select>
                             </div>
 
@@ -912,11 +918,10 @@
                                 </select>
                             </div>
 
-                            <!-- Conteúdo da Aba: Vulnerabilidade e Habitação -->
+                            <!-- Conteúdo da Aba: Habitação -->
                             <div id="tab-habitacao" class="geosampa-tab-content">
                                 <select id="geosampa-select-habitacao" class="geosampa-layer-select">
                                     <option value="">-- Selecione Habitação --</option>
-                                    <option value="geoportal:indice_paulista_vulnerabilidadesocial">Índice Paulista de Vulnerabilidade Social (IPVS)</option>
                                     <option value="geoportal:habi_acao_regularizacao2geosampa">Ações de Regularização Fundiária</option>
                                     <option value="geoportal:habi_cortico2geosampa">Cortiço - Habitasampa</option>
                                     <option value="geoportal:habi_conjhabitacional2geosampa_ext">Empreendimento Habitacional</option>
@@ -925,6 +930,27 @@
                                     <option value="geoportal:habi_nucleo2geosampa">Núcleo - Habitasampa</option>
                                     <option value="geoportal:habi_reforma_conjuntohabitacional2geosampa_ext">Reforma em Conjuntos Habitacionais</option>
                                     <option value="geoportal:habi_obraurbanizacao2geosampa_ext">Obra de Urbanização em Assentamento Precário</option>
+                                </select>
+                            </div>
+
+                            <!-- Conteúdo da Aba: Vulnerabilidade e Riscos -->
+                            <div id="tab-vulnerabilidade" class="geosampa-tab-content">
+                                <select id="geosampa-select-vulnerabilidade" class="geosampa-layer-select">
+                                    <option value="">-- Selecione Vulnerabilidade --</option>
+                                    <option value="geoportal:indice_paulista_vulnerabilidadesocial">Índice Paulista de Vulnerabilidade Social (IPVS)</option>
+                                    <option value="geoportal:area_risco_geologico">Área de Risco Geológico</option>
+                                    <option value="geoportal:mancha_inundacao">Mancha de Inundação</option>
+                                    <option value="geoportal:risco_hidrologico">Risco Hidrológico</option>
+                                </select>
+                            </div>
+
+                            <!-- Conteúdo da Aba: Áreas Verdes (Parques e Praças) -->
+                            <div id="tab-verde" class="geosampa-tab-content">
+                                <select id="geosampa-select-verde" class="geosampa-layer-select">
+                                    <option value="">-- Selecione Áreas Verdes --</option>
+                                    <option value="geoportal:pde_parque_municipal">Parques Municipais</option>
+                                    <option value="geoportal:GEOSAMPA_cadparcs_parque_unidade_conservacao">Parques e Unidades de Conservação</option>
+                                    <option value="geoportal:GEOSAMPA_v_praca_largo">Praças e Largos</option>
                                 </select>
                             </div>
 
@@ -944,10 +970,10 @@
                         </div>
                         <div class="sidebar-section-content" id="content-section-user">
                             
-                            <!-- Catálogo Curado INDE (Abordagem A) -->
+                            <!-- Catálogo Curado INDE / Federal / Estadual Expandido -->
                             <div class="user-layer-box">
                                 <div class="user-layer-subtitle">
-                                    <i class="fas fa-landmark" style="color: #0284c7;"></i> Catálogo Curado INDE (Órgãos Federais)
+                                    <i class="fas fa-landmark" style="color: #0284c7;"></i> Catálogo INDE e Órgãos Estaduais/Federais
                                 </div>
                                 <select id="inde-orgao-select" class="user-text-input">
                                     <option value="">-- 1. Selecione o Órgão / Provedor --</option>
@@ -956,11 +982,14 @@
                                     <option value="MMA">MMA - Ministério do Meio Ambiente</option>
                                     <option value="FUNAI">FUNAI - Fundação Nacional dos Povos Indígenas</option>
                                     <option value="INCRA">INCRA - Instituto Nacional de Colonização e Reforma Agrária</option>
+                                    <option value="IDESP">IDESP - Instituto de Desenvolvimento Econômico e Social de SP</option>
+                                    <option value="DATAGEO">DataGeo / IDEA-SP - Infraestrutura de Dados Espaciais de SP</option>
+                                    <option value="MS">IDE Ministério da Saúde - DATASUS / Fiocruz</option>
                                 </select>
                                 <select id="inde-camada-select" class="user-text-input" disabled>
                                     <option value="">-- 2. Selecione a Camada Temática --</option>
                                 </select>
-                                <button id="inde-add-btn" type="button" style="width: 100%; background: #0284c7; color: #ffffff; border: none; border-radius: 4px; padding: 5px 8px; cursor: pointer; font-size: 11px; font-weight: 600;">Adicionar Camada INDE</button>
+                                <button id="inde-add-btn" type="button" style="width: 100%; background: #0284c7; color: #ffffff; border: none; border-radius: 4px; padding: 5px 8px; cursor: pointer; font-size: 11px; font-weight: 600;">Adicionar Camada Selecionada</button>
                             </div>
 
                             <!-- Importação Local (KML, GeoJSON, Shapefile .zip) -->
@@ -1003,7 +1032,7 @@
             </div>
         </div>
 
-        <!-- Rodapé Institucional Alinhado à Esquerda + GitHub Alinhado à Direita na mesma faixa -->
+        <!-- Rodapé Institucional Atualizado -->
         <footer id="map-footer">
             <div id="map-footer-left">
                 <div>
@@ -1057,7 +1086,7 @@
         <script src="./resources/Autolinker.min.js"></script>
         <script src="./resources/qgis2web.js"></script>
 
-        <!-- Scripts de Customização: Mapas-Base, Painel "i", Busca UBS, Gerenciador, Popup Hierárquico, INDE e Dados Externos -->
+        <!-- Scripts de Customização: Mapas-Base, Painel "i", Busca UBS, Gerenciador, Popup Hierárquico, INDE Expandido e Dados Externos -->
         <script>
             window.addEventListener('load', function() {
                 // ==========================================
@@ -1217,15 +1246,19 @@
                                             (<a href="https://metadados.geosampa.prefeitura.sp.gov.br/geonetwork/srv/por/catalog.search;jsessionid=E912887B4376D33A8435826D50B88666#/metadata/5d973631-65e5-447d-ab38-e5fb6b07a67b" target="_blank" rel="noopener noreferrer">Metadados Cicloviária</a>)
                                         </li>
                                         <li style="margin-bottom: 4px;">
-                                            <strong>Esporte, Lazer e Parques:</strong> Centros esportivos, clubes, estádios, parques e praças públicas. 
+                                            <strong>Esporte e Lazer / Áreas Verdes:</strong> Centros esportivos, clubes, estádios, parques e praças públicas. 
                                             (<a href="https://metadados.geosampa.prefeitura.sp.gov.br/geonetwork/srv/por/catalog.search#/search?any=esporte" target="_blank" rel="noopener noreferrer">Metadados Esporte</a>)
                                         </li>
                                         <li style="margin-bottom: 4px;">
                                             <strong>Abastecimento e Alimentos:</strong> Feiras livres, sacolões, mercados municipais e unidades Bom Prato. 
                                             (<a href="https://metadados.geosampa.prefeitura.sp.gov.br/geonetwork/srv/por/catalog.search#/search?any=abastecimento" target="_blank" rel="noopener noreferrer">Metadados Abastecimento</a>)
                                         </li>
+                                        <li style="margin-bottom: 4px;">
+                                            <strong>Mobilidade e Trânsito (CET):</strong> Classificação viária, acidentes, corredores de ônibus e rodízio municipal.
+                                            (<a href="https://metadados.geosampa.prefeitura.sp.gov.br/geonetwork/srv/por/catalog.search#/search?any=cet" target="_blank" rel="noopener noreferrer">Metadados Mobilidade</a>)
+                                        </li>
                                         <li>
-                                            <strong>Vulnerabilidade e Habitação (IPVS e Assentamentos):</strong> Mapeamento do IPVS, favelas, cortiços e loteamentos irregulares. 
+                                            <strong>Vulnerabilidades e Riscos:</strong> IPVS, áreas de risco geológico, manchas de inundação e risco hidrológico. 
                                             (<a href="https://metadados.geosampa.prefeitura.sp.gov.br/geonetwork/srv/por/catalog.search#/search?any=vulnerabilidade" target="_blank" rel="noopener noreferrer">Metadados Vulnerabilidade</a>)
                                         </li>
                                     </ul>
@@ -1554,7 +1587,7 @@
                 setupAccordion('toggle-section-user', 'content-section-user', 'btn-collapse-user');
 
                 // ==========================================
-                // 5. ABAS (TABS) DO GEOSAMPA
+                // 5. ABAS (TABS) DO GEOSAMPA (MÚLTIPLAS LINHAS)
                 // ==========================================
                 var tabBtns = document.querySelectorAll('.geosampa-tab-btn');
                 tabBtns.forEach(function(btn) {
@@ -1583,6 +1616,10 @@
                 var geosampaMetadataUrls = {
                     'geoportal:via_bicicleta': 'https://metadados.geosampa.prefeitura.sp.gov.br/geonetwork/srv/por/catalog.search;jsessionid=E912887B4376D33A8435826D50B88666#/metadata/5d973631-65e5-447d-ab38-e5fb6b07a67b',
                     'geoportal:calcada': 'https://metadados.geosampa.prefeitura.sp.gov.br/geonetwork/srv/por/catalog.search#/search?any=calcada',
+                    'geoportal:classificacao_viaria_cet': 'https://metadados.geosampa.prefeitura.sp.gov.br/geonetwork/srv/por/catalog.search#/search?any=classificacao%20viaria',
+                    'geoportal:acidente_cet': 'https://metadados.geosampa.prefeitura.sp.gov.br/geonetwork/srv/por/catalog.search#/search?any=acidente',
+                    'geoportal:corredor_onibus': 'https://metadados.geosampa.prefeitura.sp.gov.br/geonetwork/srv/por/catalog.search#/search?any=corredor%20onibus',
+                    'geoportal:rodizio_municipal': 'https://metadados.geosampa.prefeitura.sp.gov.br/geonetwork/srv/por/catalog.search#/search?any=rodizio',
                     'geoportal:pde_parque_municipal': 'https://metadados.geosampa.prefeitura.sp.gov.br/geonetwork/srv/por/catalog.search#/search?any=parque',
                     'geoportal:GEOSAMPA_cadparcs_parque_unidade_conservacao': 'https://metadados.geosampa.prefeitura.sp.gov.br/geonetwork/srv/por/catalog.search#/search?any=unidade%20de%20conservacao',
                     'geoportal:GEOSAMPA_v_praca_largo': 'https://metadados.geosampa.prefeitura.sp.gov.br/geonetwork/srv/por/catalog.search#/search?any=praca',
@@ -1604,6 +1641,9 @@
                     'geoportal:equipamento_saude_caps': 'https://metadados.geosampa.prefeitura.sp.gov.br/geonetwork/srv/por/catalog.search#/search?any=caps',
                     'geoportal:equipamento_saude_outros': 'https://metadados.geosampa.prefeitura.sp.gov.br/geonetwork/srv/por/catalog.search#/search?any=saude',
                     'geoportal:indice_paulista_vulnerabilidadesocial': 'https://metadados.geosampa.prefeitura.sp.gov.br/geonetwork/srv/por/catalog.search#/search?any=vulnerabilidade%20social',
+                    'geoportal:area_risco_geologico': 'https://metadados.geosampa.prefeitura.sp.gov.br/geonetwork/srv/por/catalog.search#/search?any=risco%20geologico',
+                    'geoportal:mancha_inundacao': 'https://metadados.geosampa.prefeitura.sp.gov.br/geonetwork/srv/por/catalog.search#/search?any=inundacao',
+                    'geoportal:risco_hidrologico': 'https://metadados.geosampa.prefeitura.sp.gov.br/geonetwork/srv/por/catalog.search#/search?any=risco%20hidrologico',
                     'geoportal:habi_acao_regularizacao2geosampa': 'https://metadados.geosampa.prefeitura.sp.gov.br/geonetwork/srv/por/catalog.search#/search?any=regularizacao%20fundiaria',
                     'geoportal:habi_cortico2geosampa': 'https://metadados.geosampa.prefeitura.sp.gov.br/geonetwork/srv/por/catalog.search#/search?any=cortico',
                     'geoportal:habi_conjhabitacional2geosampa_ext': 'https://metadados.geosampa.prefeitura.sp.gov.br/geonetwork/srv/por/catalog.search#/search?any=conjunto%20habitacional',
@@ -1620,7 +1660,13 @@
                     'geoportal:GEOSAMPA_cadparcs_parque_unidade_conservacao',
                     'geoportal:GEOSAMPA_v_praca_largo',
                     'geoportal:calcada',
+                    'geoportal:classificacao_viaria_cet',
+                    'geoportal:corredor_onibus',
+                    'geoportal:rodizio_municipal',
                     'geoportal:indice_paulista_vulnerabilidadesocial',
+                    'geoportal:area_risco_geologico',
+                    'geoportal:mancha_inundacao',
+                    'geoportal:risco_hidrologico',
                     'geoportal:habi_acao_regularizacao2geosampa',
                     'geoportal:habi_cortico2geosampa',
                     'geoportal:habi_conjhabitacional2geosampa_ext',
@@ -1767,7 +1813,7 @@
                 }
 
                 // ==========================================
-                // 7. POP-UP HIERÁRQUICO DE INFORMAÇÕES (AAUBS -> STS -> CRS -> INDICADORES)
+                // 7. POP-UP HIERÁRQUICO DE INFORMAÇÕES
                 // ==========================================
                 setTimeout(function() {
                     if (typeof map === 'undefined') return;
@@ -1868,7 +1914,7 @@
                 }, 800);
 
                 // ==========================================
-                // 8. DADOS EXTERNOS, CATÁLOGO INDE (ABORDAGEM A) E CAMADAS DO USUÁRIO
+                // 8. DADOS EXTERNOS, CATÁLOGO EXPANDIDO INDE / ESTADUAL / FEDERAL E CAMADAS DO USUÁRIO
                 // ==========================================
                 var indeCatalog = {
                     'IBGE': {
@@ -1912,6 +1958,29 @@
                             { name: 'quilombolas', title: 'Territórios Quilombolas (INCRA)' },
                             { name: 'assentamentos', title: 'Projetos de Assentamento (INCRA)' }
                         ]
+                    },
+                    'IDESP': {
+                        url: 'https://www.idesp.sp.gov.br/geoserver/wms',
+                        type: 'WMS',
+                        layers: [
+                            { name: 'idesp:municipios_sp', title: 'Municípios do Estado de São Paulo (IDESP)' },
+                            { name: 'idesp:regioes_administrativas_sp', title: 'Regiões Administrativas de SP (IDESP)' }
+                        ]
+                    },
+                    'DATAGEO': {
+                        url: 'https://datageo.ambiente.sp.gov.br/ide/services/VETOR/SIGAM_APROV_USO_SOLO/MapServer/WMSServer',
+                        type: 'WMS',
+                        layers: [
+                            { name: '0', title: 'Uso do Solo e Vegetação - DataGeo SP (SIGAM)' }
+                        ]
+                    },
+                    'MS': {
+                        url: 'https://ide.saude.gov.br/geoserver/wms',
+                        type: 'WMS',
+                        layers: [
+                            { name: 'ms:estabelecimentos_saude', title: 'Estabelecimentos de Saúde - Brasil (IDE Ministério da Saúde)' },
+                            { name: 'ms:regioes_saude', title: 'Regiões de Saúde (IDE Ministério da Saúde)' }
+                        ]
                     }
                 };
 
@@ -1942,14 +2011,14 @@
                         var orgaoKey = indeOrgaoEl.value;
                         var layerName = indeCamadaEl.value;
                         if (!orgaoKey || !layerName) {
-                            alert('Selecione o órgão provedor e a camada temática da INDE.');
+                            alert('Selecione o órgão provedor e a camada temática.');
                             return;
                         }
                         var provider = indeCatalog[orgaoKey];
                         var layerTitle = indeCamadaEl.options[indeCamadaEl.selectedIndex].text;
 
-                        var indeWmsLayer = new ol.layer.Image({
-                            title: 'INDE (' + orgaoKey + '): ' + layerTitle,
+                        var extWmsLayer = new ol.layer.Image({
+                            title: 'Fonte (' + orgaoKey + '): ' + layerTitle,
                             opacity: 0.85,
                             source: new ol.source.ImageWMS({
                                 url: provider.url,
@@ -1958,7 +2027,7 @@
                             })
                         });
 
-                        registerUserLayer('INDE (' + orgaoKey + '): ' + layerTitle, indeWmsLayer, null);
+                        registerUserLayer('Fonte (' + orgaoKey + '): ' + layerTitle, extWmsLayer, null);
                     });
                 }
 
