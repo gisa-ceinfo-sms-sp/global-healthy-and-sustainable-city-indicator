@@ -64,7 +64,7 @@
                 margin: 0;
             }
 
-            /* 3. Rodapé Institucional Alinhado à Esquerda */
+            /* 3. Rodapé Institucional Fluido (Esquerda + Direita com GitHub na mesma faixa) */
             #map-footer {
                 width: 100%;
                 flex-shrink: 0;
@@ -75,8 +75,21 @@
                 font-size: 11.5px;
                 line-height: 1.45;
                 color: #334155;
-                text-align: left;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: 16px;
                 z-index: 1001;
+            }
+            #map-footer-left {
+                text-align: left;
+            }
+            #map-footer-right {
+                text-align: right;
+                flex-shrink: 0;
+                display: flex;
+                align-items: center;
+                gap: 5px;
             }
             #map-footer a {
                 color: #0284c7;
@@ -194,7 +207,7 @@
                 max-height: 72vh;
                 overflow-y: auto;
             }
-            /* Estado Minimizado do Painel "i" ( Transforma-se em botão circular perfeito) */
+            /* Estado Minimizado do Painel "i" (Transforma-se em botão circular perfeito) */
             #custom-info-panel.minimized {
                 width: 36px;
                 height: 36px;
@@ -527,6 +540,57 @@
                 margin-left: 2px;
             }
 
+            /* 7. Estilos do 4º Bloco: Dados Externos e Camadas do Usuário */
+            .user-layer-box {
+                background: #f8fafc;
+                border: 1px solid #e2e8f0;
+                border-radius: 5px;
+                padding: 8px;
+                margin-bottom: 8px;
+            }
+            .user-layer-subtitle {
+                font-size: 11px;
+                font-weight: 600;
+                color: #1e293b;
+                margin-bottom: 5px;
+                display: flex;
+                align-items: center;
+                gap: 5px;
+            }
+            .user-file-input {
+                width: 100%;
+                font-size: 11px;
+                color: #334155;
+                box-sizing: border-box;
+            }
+            .user-text-input {
+                width: 100%;
+                padding: 5px 6px;
+                border: 1px solid #cbd5e1;
+                border-radius: 4px;
+                font-size: 11px;
+                box-sizing: border-box;
+                margin-bottom: 5px;
+                background: #ffffff;
+                color: #1e293b;
+                outline: none;
+            }
+            .user-text-input:focus {
+                border-color: #0284c7;
+            }
+            .user-badge-item {
+                background: #f1f5f9;
+                padding: 5px 7px;
+                border-radius: 4px;
+                margin-top: 5px;
+                border-left: 3px solid #0284c7;
+                font-size: 11px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: 6px;
+            }
+
             /* Estilização dos Controles OpenLayers */
             .ol-control {
                 background-color: rgba(255, 255, 255, 0.88) !important;
@@ -592,6 +656,20 @@
             }
             #popup-content tr:hover {
                 background-color: #f8fafc;
+            }
+            .popup-layer-header {
+                font-size: 12px;
+                font-weight: 700;
+                color: #0f172a;
+                background-color: #f1f5f9;
+                padding: 5px 8px;
+                border-left: 3px solid #0284c7;
+                border-radius: 3px;
+                margin-top: 8px;
+                margin-bottom: 4px;
+            }
+            .popup-layer-header:first-child {
+                margin-top: 0;
             }
         </style>
         <title>Indicadores de Caminhabilidade, Acesso Alimentar e Saúde</title>
@@ -858,6 +936,44 @@
                         </div>
                     </div>
 
+                    <!-- SEÇÃO 4: DADOS EXTERNOS E CAMADAS DO USUÁRIO (4º ITEM, INICIA CONTRAÍDO) -->
+                    <div class="sidebar-section">
+                        <div class="sidebar-section-header" id="toggle-section-user">
+                            <span>Dados Externos e Camadas do Usuário</span>
+                            <button type="button" class="section-collapse-btn" id="btn-collapse-user">+</button>
+                        </div>
+                        <div class="sidebar-section-content" id="content-section-user">
+                            
+                            <!-- Importação Local (KML, GeoJSON, Shapefile .zip) -->
+                            <div class="user-layer-box">
+                                <div class="user-layer-subtitle">
+                                    <i class="fas fa-file-upload" style="color: #0284c7;"></i> Importar Arquivo (KML, GeoJSON, SHP .zip)
+                                </div>
+                                <input type="file" id="user-file-upload" class="user-file-input" accept=".kml,.geojson,.json,.zip">
+                                <div style="font-size: 10px; color: #64748b; margin-top: 4px;">Processamento local no navegador (SIRGAS 2000 / WGS 84).</div>
+                            </div>
+
+                            <!-- Conexão OGC Externa (WMS / WFS) -->
+                            <div class="user-layer-box">
+                                <div class="user-layer-subtitle">
+                                    <i class="fas fa-globe" style="color: #0284c7;"></i> Conectar Serviço OGC (WMS / WFS)
+                                </div>
+                                <input type="text" id="user-ogc-url" class="user-text-input" placeholder="URL do serviço (ex: https://.../geoserver/wms)">
+                                <input type="text" id="user-ogc-layer" class="user-text-input" placeholder="Nome da camada (ex: workspace:camada)">
+                                <div style="display: flex; gap: 5px; align-items: center;">
+                                    <select id="user-ogc-type" class="user-text-input" style="width: 85px; margin-bottom: 0; padding: 4px;">
+                                        <option value="WMS">WMS</option>
+                                        <option value="WFS">WFS</option>
+                                    </select>
+                                    <button id="user-ogc-add-btn" type="button" style="flex: 1; background: #0284c7; color: #ffffff; border: none; border-radius: 4px; padding: 5px 8px; cursor: pointer; font-size: 11px; font-weight: 600;">Conectar</button>
+                                </div>
+                            </div>
+
+                            <!-- Lista de Camadas Adicionadas pelo Usuário -->
+                            <div id="user-active-layers-list"></div>
+                        </div>
+                    </div>
+
                 </div>
             </div>
 
@@ -868,23 +984,30 @@
             </div>
         </div>
 
-        <!-- Rodapé Institucional Alinhado à Esquerda -->
+        <!-- Rodapé Institucional Alinhado à Esquerda + GitHub Alinhado à Direita na mesma faixa -->
         <footer id="map-footer">
-            <div>
-                <strong>Fontes:</strong> <a href="https://prefeitura.sp.gov.br/web/saude/w/epidemiologia_e_informacao/geoprocessamento_e_informacoes_socioambientais/265388" target="_blank" rel="noopener noreferrer">Unidades territoriais da Saúde - NGISA / CEInfo / SMS-SP - 2026 </a> | Camadas <a href="https://www.healthysustainablecities.org/resources/#data-hub" target="_blank" rel="noopener noreferrer">Global Healthy and Sustainable City Indicators - Lancet - 2022</a> e <a href="https://metadados.geosampa.prefeitura.sp.gov.br/geonetwork/srv/por/catalog.search#/page/GeoSampa?page=GeoSampa" target="_blank" rel="noopener noreferrer">GeoSampa - Prefeitura de São Paulo - 2026</a>
+            <div id="map-footer-left">
+                <div>
+                    <strong>Fontes:</strong> <a href="https://prefeitura.sp.gov.br/web/saude/w/epidemiologia_e_informacao/geoprocessamento_e_informacoes_socioambientais/265388" target="_blank" rel="noopener noreferrer">Limites administrativos da Saúde - NGISA / CEInfo / SMS-SP - 2026 </a> | Camadas <a href="https://www.healthysustainablecities.org/resources/#data-hub" target="_blank" rel="noopener noreferrer">Global Healthy and Sustainable City Indicators - Lancet - 2022</a>
+                </div>
+                <div>
+                    <strong>Elaboração:</strong> <a href="https://www.prefeitura.sp.gov.br/web/saude/epidemiologia_e_informacao/geoprocessamento_e_informacoes_socioambientais" target="_blank" rel="noopener noreferrer">Núcleo de Geoprocessamento e Informação Socioambiental</a> / <a href="https://www.prefeitura.sp.gov.br/saude/epidemiologia_e_informacao/" target="_blank" rel="noopener noreferrer">Coordenação de Epidemiologia e Informação</a> / <a href="https://www.prefeitura.sp.gov.br/web/saude" target="_blank" rel="noopener noreferrer">Secretaria Municipal da Saúde de São Paulo</a> - 2026
+                </div>
             </div>
-            <div>
-                <strong>Elaboração:</strong> <a href="https://www.prefeitura.sp.gov.br/web/saude/epidemiologia_e_informacao/geoprocessamento_e_informacoes_socioambientais" target="_blank" rel="noopener noreferrer">Núcleo de Geoprocessamento e Informação Socioambiental</a> / <a href="https://www.prefeitura.sp.gov.br/saude/epidemiologia_e_informacao/" target="_blank" rel="noopener noreferrer">Coordenação de Epidemiologia e Informação</a> / <a href="https://www.prefeitura.sp.gov.br/web/saude" target="_blank" rel="noopener noreferrer">Secretaria Municipal da Saúde de São Paulo</a> - 2026
+            <div id="map-footer-right">
+                <i class="fab fa-github" style="font-size: 14px; color: #0f172a;"></i>
+                <span>Código-fonte e hospedagem via <a href="https://github.com/gisa-ceinfo-sms-sp/global-healthy-and-sustainable-city-indicator" target="_blank" rel="noopener noreferrer">GitHub</a></span>
             </div>
         </footer>
 
-        <!-- Bibliotecas Base do OpenLayers e QGIS2Web -->
+        <!-- Bibliotecas Base do OpenLayers, QGIS2Web e Leitor de Shapefile Zipado (shpjs) -->
         <script src="./resources/qgis2web_expressions.js"></script>
         <script src="./resources/functions.js"></script>
         <script src="./resources/ol.js"></script>
         <script src="./resources/ol-layerswitcher.js"></script>
         <script src="./resources/photon-geocoder-autocomplete.min.js"></script>
         <script src="./resources/olms.js"></script>
+        <script src="https://unpkg.com/shpjs@latest/dist/shp.min.js"></script>
 
         <!-- Camadas de Dados Vetoriais Locais (SMS-SP e Lancet) -->
         <script src="./layers/DailyLivingZglobal_1.js"></script>
@@ -915,7 +1038,7 @@
         <script src="./resources/Autolinker.min.js"></script>
         <script src="./resources/qgis2web.js"></script>
 
-        <!-- Scripts de Customização: Busca UBS, Painel Metodológico ("i"), Mapas-Base, Legendas e Integração WMS GeoSampa -->
+        <!-- Scripts de Customização: Mapas-Base, Painel "i", Busca UBS, Gerenciador, Popup Hierárquico e Dados Externos -->
         <script>
             window.addEventListener('load', function() {
                 // ==========================================
@@ -972,22 +1095,15 @@
                 // ==========================================
                 var infoPanel = document.getElementById('custom-info-panel');
                 var minimizeBtn = document.getElementById('custom-info-minimize-btn');
-                var infoBody = document.getElementById('custom-info-body');
-                var panelHeader = document.getElementById('info-panel-header');
-                var panelTitle = document.getElementById('info-panel-title');
 
                 if (infoPanel && minimizeBtn) {
                     function toggleInfoPanel() {
                         if (infoPanel.classList.contains('expanded')) {
-                            // Transforma em botão "i" circular minimizado
                             infoPanel.classList.remove('expanded');
                             infoPanel.classList.add('minimized');
-                            infoBody.style.display = 'none';
-                            panelHeader.style.display = 'none';
                             infoPanel.innerHTML = '<span style="font-family: Georgia, serif; font-style: italic; font-weight: bold; font-size: 18px; color: #ffffff;">i</span>';
                             infoPanel.title = "Clique para abrir informações metodológicas";
                         } else {
-                            // Restaura o painel completo expandido
                             infoPanel.classList.remove('minimized');
                             infoPanel.classList.add('expanded');
                             infoPanel.removeAttribute('title');
@@ -1048,18 +1164,18 @@
                                                     <th style="width: 40%;">Implicações na Vida Diária</th>
                                                 </tr>
                                             </thead>
-                            <tbody>
-                                <tr>
-                                    <td><strong>+2.15</strong> (Máximo)</td>
-                                    <td>Padrão muito acima da média global.</td>
-                                    <td>Áreas densas, alta conectividade viária, ampla acessibilidade a destinos e transporte. Estilo de vida ativo e sustentável.</td>
-                                </tr>
-                                <tr>
-                                    <td><strong>-1.12</strong> (Mínimo)</td>
-                                    <td>Padrão abaixo da média global.</td>
-                                    <td>Baixa densidade, dispersão urbana e menor acesso a serviços a pé. Maior dependência de automóveis e vulnerabilidade ao sedentarismo.</td>
-                                </tr>
-                            </tbody>
+                                            <tbody>
+                                                <tr>
+                                                    <td><strong>+2.15</strong> (Máximo)</td>
+                                                    <td>Padrão muito acima da média global.</td>
+                                                    <td>Áreas densas, alta conectividade viária, ampla acessibilidade a destinos e transporte. Estilo de vida ativo e sustentável.</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><strong>-1.12</strong> (Mínimo)</td>
+                                                    <td>Padrão abaixo da média global.</td>
+                                                    <td>Baixa densidade, dispersão urbana e menor acesso a serviços a pé. Maior dependência de automóveis e vulnerabilidade ao sedentarismo.</td>
+                                                </tr>
+                                            </tbody>
                                         </table>
                                     </div>
 
@@ -1100,7 +1216,7 @@
                         }
                     }
 
-                    infoPanel.addEventListener('click', function(e) {
+                    infoPanel.addEventListener('click', function() {
                         if (infoPanel.classList.contains('minimized')) {
                             toggleInfoPanel();
                         }
@@ -1178,11 +1294,13 @@
                             var propName = feats[i].get('NOME_UBS');
                             if (propName && propName.toString().trim().toUpperCase() === targetName.trim().toUpperCase()) {
                                 lyr_readeabrangnciadeUBS_11.setVisible(true);
-                                var cb = document.querySelector('.layer-switcher input[value*="readeabrangnciadeUBS_11"]') || 
-                                         Array.from(document.querySelectorAll('.layer-switcher input')).find(function(el){ return el.nextElementSibling && el.nextElementSibling.innerText.includes('UBS'); });
-                                if (cb && !cb.checked) {
-                                    cb.click();
-                                }
+                                var localCbs = document.querySelectorAll('#local-layers-list input[type="checkbox"]');
+                                localCbs.forEach(function(cb) {
+                                    if (cb.nextElementSibling && cb.nextElementSibling.innerText.indexOf('UBS') !== -1 && !cb.checked) {
+                                        cb.checked = true;
+                                        cb.dispatchEvent(new Event('change'));
+                                    }
+                                });
 
                                 var geom = feats[i].getGeometry();
                                 var extent = geom.getExtent();
@@ -1259,7 +1377,7 @@
                     var layers = map.getLayers().getArray();
                     layers.forEach(function(layer) {
                         var rawTitle = layer.get('title');
-                        if (!rawTitle || rawTitle.indexOf('GeoSampa') !== -1 || rawTitle.indexOf('Google') !== -1 || rawTitle.indexOf('Carto') !== -1) return;
+                        if (!rawTitle || rawTitle.indexOf('GeoSampa') !== -1 || rawTitle.indexOf('Google') !== -1 || rawTitle.indexOf('Carto') !== -1 || layer.get('isUserLayer')) return;
                         
                         var tempDiv = document.createElement('div');
                         tempDiv.innerHTML = rawTitle;
@@ -1400,7 +1518,7 @@
                     if (toggleEl && contentEl && btnEl) {
                         toggleEl.addEventListener('click', function(e) {
                             e.preventDefault();
-                            if (contentEl.style.display === 'none') {
+                            if (contentEl.style.display === 'none' || contentEl.style.display === '') {
                                 contentEl.style.display = 'block';
                                 btnEl.innerText = '-';
                             } else {
@@ -1414,6 +1532,7 @@
                 setupAccordion('toggle-section-basemap', 'content-section-basemap', 'btn-collapse-basemap');
                 setupAccordion('toggle-section-local', 'content-section-local', 'btn-collapse-local');
                 setupAccordion('toggle-section-geosampa', 'content-section-geosampa', 'btn-collapse-geosampa');
+                setupAccordion('toggle-section-user', 'content-section-user', 'btn-collapse-user');
 
                 // ==========================================
                 // 5. ABAS (TABS) DO GEOSAMPA
@@ -1628,6 +1747,349 @@
                     });
                 }
 
+                // ==========================================
+                // 7. POP-UP HIERÁRQUICO DE INFORMAÇÕES (AAUBS -> STS -> CRS -> INDICADORES)
+                // ==========================================
+                setTimeout(function() {
+                    if (typeof map === 'undefined') return;
+
+                    var popupContainer = document.getElementById('popup');
+                    var popupContentEl = document.getElementById('popup-content');
+                    var popupCloserEl = document.getElementById('popup-closer');
+                    var autolinker = new Autolinker({ truncate: { length: 30, location: 'smart' } });
+
+                    // Localiza ou instancia o Overlay de Pop-up do mapa
+                    var targetOverlay = null;
+                    map.getOverlays().forEach(function(ov) {
+                        if (ov.getElement() === popupContainer) {
+                            targetOverlay = ov;
+                        }
+                    });
+
+                    if (!targetOverlay && popupContainer) {
+                        targetOverlay = new ol.Overlay({
+                            element: popupContainer,
+                            autoPan: { animation: { duration: 250 } }
+                        });
+                        map.addOverlay(targetOverlay);
+                    }
+
+                    if (popupCloserEl && targetOverlay) {
+                        popupCloserEl.onclick = function() {
+                            targetOverlay.setPosition(undefined);
+                            popupCloserEl.blur();
+                            return false;
+                        };
+                    }
+
+                    // Ordem explícita das camadas locais no popup conforme solicitado
+                    function getLayerPriority(layer) {
+                        if (typeof lyr_readeabrangnciadeUBS_11 !== 'undefined' && layer === lyr_readeabrangnciadeUBS_11) return 1;
+                        if (typeof lyr_SupervisoTcnicadeSade_10 !== 'undefined' && layer === lyr_SupervisoTcnicadeSade_10) return 2;
+                        if (typeof lyr_CoordenadoriaRegionaldeSade_9 !== 'undefined' && layer === lyr_CoordenadoriaRegionaldeSade_9) return 3;
+                        return 4; // Indicadores temáticos (Daily Living, Alimentos, Caminhabilidade, Densidade)
+                    }
+
+                    function getCleanLayerName(layer) {
+                        if (typeof lyr_readeabrangnciadeUBS_11 !== 'undefined' && layer === lyr_readeabrangnciadeUBS_11) return 'Área de Abrangência de UBS (AAUBS)';
+                        if (typeof lyr_SupervisoTcnicadeSade_10 !== 'undefined' && layer === lyr_SupervisoTcnicadeSade_10) return 'Supervisão Técnica de Saúde (STS)';
+                        if (typeof lyr_CoordenadoriaRegionaldeSade_9 !== 'undefined' && layer === lyr_CoordenadoriaRegionaldeSade_9) return 'Coordenadoria Regional de Saúde (CRS)';
+                        var raw = layer.get('title') || 'Indicador';
+                        var clean = raw.split(/<div|<br|<img/i)[0].replace(/<[^>]*>/g, '').trim();
+                        return clean || 'Indicador';
+                    }
+
+                    function buildFeatureHtmlTable(feature, layerName) {
+                        var props = feature.getProperties();
+                        var rows = '';
+                        Object.keys(props).forEach(function(key) {
+                            if (key === 'geometry' || key === 'geom' || typeof props[key] === 'object') return;
+                            var val = props[key];
+                            if (val === null || val === undefined || val === '') return;
+                            var formattedVal = autolinker.link(String(val));
+                            rows += '<tr><th>' + key + '</th><td>' + formattedVal + '</td></tr>';
+                        });
+                        if (!rows) return '';
+                        return '<div class="popup-layer-header">' + layerName + '</div><table>' + rows + '</table>';
+                    }
+
+                    // Intercepta o clique único no mapa para ordenar rigorosamente as feições locais (AAUBS -> STS -> CRS -> Indicadores)
+                    map.on('singleclick', function(evt) {
+                        // Ignora se o usuário estiver medindo no mapa
+                        if (document.querySelector('.tooltip-measure')) return;
+
+                        var hits = [];
+                        map.forEachFeatureAtPixel(evt.pixel, function(feature, layer) {
+                            if (!layer) return;
+                            // Ignora camadas WMS do GeoSampa e camadas externas do usuário neste bloco hierárquico
+                            var title = layer.get('title') || '';
+                            if (title.indexOf('GeoSampa') !== -1 || layer.get('isUserLayer')) return;
+
+                            hits.push({
+                                feature: feature,
+                                layer: layer,
+                                priority: getLayerPriority(layer),
+                                name: getCleanLayerName(layer)
+                            });
+                        }, { hitTolerance: 3 });
+
+                        if (hits.length > 0 && popupContentEl && targetOverlay) {
+                            // Ordena pela prioridade territorial: 1 (AAUBS) -> 2 (STS) -> 3 (CRS) -> 4 (Indicadores)
+                            hits.sort(function(a, b) {
+                                return a.priority - b.priority;
+                            });
+
+                            var fullHtml = '';
+                            hits.forEach(function(item) {
+                                fullHtml += buildFeatureHtmlTable(item.feature, item.name);
+                            });
+
+                            if (fullHtml) {
+                                popupContentEl.innerHTML = fullHtml;
+                                targetOverlay.setPosition(evt.coordinate);
+                            }
+                        } else if (targetOverlay) {
+                            targetOverlay.setPosition(undefined);
+                        }
+                    });
+                }, 800);
+
+                // ==========================================
+                // 8. DADOS EXTERNOS E CAMADAS DO USUÁRIO (KML, GEOJSON, SHP .ZIP, WMS/WFS)
+                // ==========================================
+                var fileUploadEl = document.getElementById('user-file-upload');
+                var ogcUrlEl = document.getElementById('user-ogc-url');
+                var ogcLayerEl = document.getElementById('user-ogc-layer');
+                var ogcTypeEl = document.getElementById('user-ogc-type');
+                var ogcAddBtn = document.getElementById('user-ogc-add-btn');
+                var userLayersListEl = document.getElementById('user-active-layers-list');
+
+                var userAddedLayers = [];
+
+                function registerUserLayer(title, olLayer, fitExtent) {
+                    olLayer.set('isUserLayer', true);
+                    olLayer.setZIndex(750);
+                    map.addLayer(olLayer);
+                    userAddedLayers.push({ title: title, layer: olLayer });
+                    renderUserLayersList();
+
+                    if (fitExtent && !ol.extent.isEmpty(fitExtent)) {
+                        map.getView().fit(fitExtent, { duration: 800, maxZoom: 16, padding: [50, 50, 50, 50] });
+                    }
+                }
+
+                function renderUserLayersList() {
+                    if (!userLayersListEl) return;
+                    userLayersListEl.innerHTML = '';
+                    userAddedLayers.forEach(function(item, idx) {
+                        var badge = document.createElement('div');
+                        badge.className = 'user-badge-item';
+
+                        var leftWrap = document.createElement('label');
+                        leftWrap.style.display = 'flex';
+                        leftWrap.style.alignItems = 'center';
+                        leftWrap.style.gap = '6px';
+                        leftWrap.style.cursor = 'pointer';
+                        leftWrap.style.flex = '1';
+                        leftWrap.style.overflow = 'hidden';
+
+                        var cb = document.createElement('input');
+                        cb.type = 'checkbox';
+                        cb.checked = item.layer.getVisible();
+                        cb.addEventListener('change', function() {
+                            item.layer.setVisible(this.checked);
+                        });
+
+                        var nameSpan = document.createElement('span');
+                        nameSpan.innerText = item.title;
+                        nameSpan.style.fontWeight = '600';
+                        nameSpan.style.whiteSpace = 'nowrap';
+                        nameSpan.style.overflow = 'hidden';
+                        nameSpan.style.textOverflow = 'ellipsis';
+                        nameSpan.title = item.title;
+
+                        leftWrap.appendChild(cb);
+                        leftWrap.appendChild(nameSpan);
+
+                        var delBtn = document.createElement('span');
+                        delBtn.className = 'wms-remove-x';
+                        delBtn.innerText = '×';
+                        delBtn.title = 'Remover camada';
+                        delBtn.addEventListener('click', function() {
+                            map.removeLayer(item.layer);
+                            userAddedLayers.splice(idx, 1);
+                            renderUserLayersList();
+                        });
+
+                        badge.appendChild(leftWrap);
+                        badge.appendChild(delBtn);
+                        userLayersListEl.appendChild(badge);
+                    });
+                }
+
+                function createVectorStyle() {
+                    return new ol.style.Style({
+                        stroke: new ol.style.Stroke({ color: '#0284c7', width: 2.5 }),
+                        fill: new ol.style.Fill({ color: 'rgba(2, 132, 199, 0.22)' }),
+                        image: new ol.style.Circle({
+                            radius: 6,
+                            fill: new ol.style.Fill({ color: '#0284c7' }),
+                            stroke: new ol.style.Stroke({ color: '#ffffff', width: 1.5 })
+                        })
+                    });
+                }
+
+                // Upload de KML, GeoJSON e Shapefile (.zip)
+                if (fileUploadEl) {
+                    fileUploadEl.addEventListener('change', function(e) {
+                        var file = e.target.files[0];
+                        if (!file || typeof map === 'undefined') return;
+
+                        var fileName = file.name;
+                        var ext = fileName.split('.').pop().toLowerCase();
+
+                        if (ext === 'shp') {
+                            alert('Para importar Shapefile, compacte os arquivos (.shp, .shx, .dbf e .prj) em um único arquivo .ZIP e selecione-o.');
+                            fileUploadEl.value = '';
+                            return;
+                        }
+
+                        var reader = new FileReader();
+
+                        if (ext === 'kml') {
+                            reader.onload = function(evt) {
+                                try {
+                                    var kmlFormat = new ol.format.KML({ extractStyles: true });
+                                    var features = kmlFormat.readFeatures(evt.target.result, {
+                                        dataProjection: 'EPSG:4326',
+                                        featureProjection: 'EPSG:3857'
+                                    });
+                                    var vecSource = new ol.source.Vector({ features: features });
+                                    var vecLayer = new ol.layer.Vector({
+                                        title: 'Usuário (KML): ' + fileName,
+                                        source: vecSource
+                                    });
+                                    registerUserLayer('KML: ' + fileName, vecLayer, vecSource.getExtent());
+                                } catch (err) {
+                                    alert('Erro ao ler o arquivo KML: ' + err.message);
+                                }
+                                fileUploadEl.value = '';
+                            };
+                            reader.readAsText(file);
+                        } else if (ext === 'geojson' || ext === 'json') {
+                            reader.onload = function(evt) {
+                                try {
+                                    var geojsonFormat = new ol.format.GeoJSON();
+                                    var features = geojsonFormat.readFeatures(evt.target.result, {
+                                        featureProjection: 'EPSG:3857'
+                                    });
+                                    var vecSource = new ol.source.Vector({ features: features });
+                                    var vecLayer = new ol.layer.Vector({
+                                        title: 'Usuário (GeoJSON): ' + fileName,
+                                        source: vecSource,
+                                        style: createVectorStyle()
+                                    });
+                                    registerUserLayer('GeoJSON: ' + fileName, vecLayer, vecSource.getExtent());
+                                } catch (err) {
+                                    alert('Erro ao ler o arquivo GeoJSON: ' + err.message);
+                                }
+                                fileUploadEl.value = '';
+                            };
+                            reader.readAsText(file);
+                        } else if (ext === 'zip') {
+                            if (typeof shp === 'undefined') {
+                                alert('Biblioteca de leitura de Shapefile indisponível no momento. Verifique sua conexão.');
+                                fileUploadEl.value = '';
+                                return;
+                            }
+                            reader.onload = function(evt) {
+                                shp(evt.target.result).then(function(geojson) {
+                                    var collections = Array.isArray(geojson) ? geojson : [geojson];
+                                    collections.forEach(function(fc, idx) {
+                                        var geojsonFormat = new ol.format.GeoJSON();
+                                        var features = geojsonFormat.readFeatures(fc, {
+                                            dataProjection: 'EPSG:4326',
+                                            featureProjection: 'EPSG:3857'
+                                        });
+                                        var vecSource = new ol.source.Vector({ features: features });
+                                        var labelName = fc.fileName ? fc.fileName : (collections.length > 1 ? fileName + ' (' + (idx + 1) + ')' : fileName);
+                                        var vecLayer = new ol.layer.Vector({
+                                            title: 'Usuário (SHP): ' + labelName,
+                                            source: vecSource,
+                                            style: createVectorStyle()
+                                        });
+                                        registerUserLayer('SHP: ' + labelName, vecLayer, vecSource.getExtent());
+                                    });
+                                }).catch(function(err) {
+                                    alert('Erro ao processar o Shapefile (.zip). Certifique-se de incluir .shp, .dbf e .prj: ' + err);
+                                }).finally(function() {
+                                    fileUploadEl.value = '';
+                                });
+                            };
+                            reader.readAsArrayBuffer(file);
+                        } else {
+                            alert('Formato não suportado. Utilize .kml, .geojson, .json ou .zip (Shapefile).');
+                            fileUploadEl.value = '';
+                        }
+                    });
+                }
+
+                // Conexão de Serviços Externos WMS / WFS
+                if (ogcAddBtn) {
+                    ogcAddBtn.addEventListener('click', function() {
+                        var serviceUrl = ogcUrlEl ? ogcUrlEl.value.trim() : '';
+                        var layerParam = ogcLayerEl ? ogcLayerEl.value.trim() : '';
+                        var serviceType = ogcTypeEl ? ogcTypeEl.value : 'WMS';
+
+                        if (!serviceUrl || !layerParam) {
+                            alert('Informe a URL do serviço OGC e o nome técnico da camada.');
+                            return;
+                        }
+
+                        if (serviceType === 'WMS') {
+                            var extWmsLayer = new ol.layer.Image({
+                                title: 'WMS Externo: ' + layerParam,
+                                opacity: 0.85,
+                                source: new ol.source.ImageWMS({
+                                    url: serviceUrl,
+                                    params: { 'LAYERS': layerParam, 'VERSION': '1.3.0', 'FORMAT': 'image/png', 'TRANSPARENT': true },
+                                    ratio: 1
+                                })
+                            });
+                            registerUserLayer('WMS: ' + layerParam, extWmsLayer, null);
+                            ogcLayerEl.value = '';
+                        } else if (serviceType === 'WFS') {
+                            var separator = serviceUrl.indexOf('?') !== -1 ? '&' : '?';
+                            var wfsRequestUrl = serviceUrl + separator + 'service=WFS&version=1.1.0&request=GetFeature&typename=' + encodeURIComponent(layerParam) + '&outputFormat=application/json&srsname=EPSG:3857';
+
+                            var extWfsSource = new ol.source.Vector({
+                                format: new ol.format.GeoJSON(),
+                                url: wfsRequestUrl
+                            });
+
+                            var extWfsLayer = new ol.layer.Vector({
+                                title: 'WFS Externo: ' + layerParam,
+                                source: extWfsSource,
+                                style: createVectorStyle()
+                            });
+
+                            extWfsSource.once('featuresloadend', function() {
+                                var ext = extWfsSource.getExtent();
+                                if (!ol.extent.isEmpty(ext)) {
+                                    map.getView().fit(ext, { duration: 800, maxZoom: 16, padding: [50, 50, 50, 50] });
+                                }
+                            });
+
+                            extWfsSource.once('featuresloaderror', function() {
+                                alert('Não foi possível carregar o WFS. Verifique se o servidor permite CORS e suporta outputFormat=application/json.');
+                            });
+
+                            registerUserLayer('WFS: ' + layerParam, extWfsLayer, null);
+                            ogcLayerEl.value = '';
+                        }
+                    });
+                }
+
                 var bannerImg = document.querySelector('#top-banner img');
                 if (bannerImg) {
                     bannerImg.addEventListener('load', function() {
@@ -1640,7 +2102,7 @@
         </script>
 
         <!-- ========================================== -->
-        <!-- 7. SCRIPT DE RÓTULOS AUTOMATIZADOS DAS UBSS -->
+        <!-- 9. SCRIPT DE RÓTULOS AUTOMATIZADOS DAS UBSS -->
         <!-- ========================================== -->
         <script>
             window.addEventListener('load', function() {
