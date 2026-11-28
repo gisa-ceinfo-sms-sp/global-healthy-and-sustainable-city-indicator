@@ -168,7 +168,112 @@
                 color: #0284c7;
             }
 
-            /* 5. Painel de Controle Lateral Direito Unificado (Modo Clean / Flutuante) */
+            /* 5. Painel de Informações Metodológicas (Canto Superior Esquerdo, Abaixo da Busca) */
+            #custom-info-container {
+                position: absolute;
+                top: 56px;
+                left: 50px;
+                z-index: 2000;
+                max-width: 520px;
+                width: 480px;
+            }
+            #custom-info-panel {
+                display: block;
+                background-color: rgba(255, 255, 255, 0.98);
+                color: #1e293b;
+                border: 1px solid #cbd5e1;
+                border-left: 4px solid #0284c7;
+                border-radius: 6px;
+                padding: 14px 16px;
+                font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+                font-size: 12px;
+                line-height: 1.5;
+                max-height: 72vh;
+                overflow-y: auto;
+                box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+            }
+            .panel-header-flex {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin-bottom: 8px;
+                border-bottom: 1px solid #e2e8f0;
+                padding-bottom: 6px;
+            }
+            #custom-info-panel a {
+                color: #0284c7;
+                font-weight: 600;
+                text-decoration: underline;
+                word-break: break-all;
+            }
+            #custom-info-panel a:hover {
+                color: #0369a1;
+            }
+            .panel-minimize-btn {
+                background: #0284c7;
+                color: #ffffff;
+                border: none;
+                border-radius: 4px;
+                padding: 3px 8px;
+                font-size: 11px;
+                font-weight: 600;
+                cursor: pointer;
+                transition: background 0.2s;
+            }
+            .panel-minimize-btn:hover {
+                background: #0369a1;
+            }
+
+            .tech-note-table {
+                width: 100%;
+                border-collapse: collapse;
+                margin-top: 8px;
+                margin-bottom: 8px;
+                font-size: 11px;
+            }
+            .tech-note-table th, .tech-note-table td {
+                border: 1px solid #cbd5e1;
+                padding: 5px 8px;
+                text-align: left;
+            }
+            .tech-note-table th {
+                background-color: #f1f5f9;
+                color: #0f172a;
+                font-weight: 600;
+            }
+
+            .metadata-toggle-btn {
+                background-color: #f1f5f9;
+                color: #0369a1;
+                border: 1px solid #cbd5e1;
+                border-radius: 4px;
+                padding: 6px 12px;
+                font-size: 12px;
+                font-weight: 600;
+                cursor: pointer;
+                display: inline-flex;
+                align-items: center;
+                gap: 6px;
+                margin-top: 10px;
+                margin-bottom: 6px;
+                transition: background-color 0.2s;
+                width: 100%;
+                box-sizing: border-box;
+            }
+            .metadata-toggle-btn:hover {
+                background-color: #e2e8f0;
+            }
+            .metadata-content-block {
+                display: none;
+                background-color: #f8fafc;
+                border: 1px solid #e2e8f0;
+                border-radius: 4px;
+                padding: 10px;
+                font-size: 11px;
+                margin-top: 4px;
+            }
+
+            /* 6. Painel de Controle Lateral Direito Unificado (Modo Clean / Flutuante) */
             #control-sidebar {
                 position: absolute;
                 top: 8px;
@@ -255,7 +360,7 @@
                 justify-content: center;
                 cursor: pointer;
             }
-            /* Inicializam contraídos por padrão conforme solicitado */
+            /* Inicializam contraídos por padrão */
             .sidebar-section-content {
                 display: none;
                 margin-top: 6px;
@@ -401,112 +506,6 @@
                 margin-left: 2px;
             }
 
-            /* 6. Painel de Informações Metodológicas (Repositório no Canto Superior Esquerdo, Iniciando Expandido) */
-            #custom-info-container {
-                position: absolute;
-                top: 56px;
-                left: 50px;
-                z-index: 2000;
-                max-width: 480px;
-                width: 450px;
-            }
-            #custom-info-panel {
-                display: block; /* Inicia expandido por padrão */
-                background-color: rgba(255, 255, 255, 0.98);
-                color: #1e293b;
-                border: 1px solid #cbd5e1;
-                border-left: 4px solid #0284c7;
-                border-radius: 6px;
-                padding: 14px 16px 14px 16px;
-                font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-                font-size: 12px;
-                line-height: 1.5;
-                max-height: 70vh;
-                overflow-y: auto;
-                box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
-                position: relative;
-            }
-            .panel-header-flex {
-                display: flex;
-                justify-content: space-between;
-                align-items: center;
-                margin-bottom: 8px;
-                border-bottom: 1px solid #e2e8f0;
-                padding-bottom: 6px;
-            }
-            #custom-info-panel a {
-                color: #0284c7;
-                font-weight: 600;
-                text-decoration: underline;
-                word-break: break-all;
-            }
-            #custom-info-panel a:hover {
-                color: #0369a1;
-            }
-            .panel-minimize-btn {
-                background: #0284c7;
-                color: #ffffff;
-                border: none;
-                border-radius: 4px;
-                padding: 3px 8px;
-                font-size: 11px;
-                font-weight: 600;
-                cursor: pointer;
-                transition: background 0.2s;
-            }
-            .panel-minimize-btn:hover {
-                background: #0369a1;
-            }
-
-            .tech-note-table {
-                width: 100%;
-                border-collapse: collapse;
-                margin-top: 8px;
-                margin-bottom: 8px;
-                font-size: 11px;
-            }
-            .tech-note-table th, .tech-note-table td {
-                border: 1px solid #cbd5e1;
-                padding: 5px 8px;
-                text-align: left;
-            }
-            .tech-note-table th {
-                background-color: #f1f5f9;
-                color: #0f172a;
-                font-weight: 600;
-            }
-
-            .metadata-toggle-btn {
-                background-color: #f1f5f9;
-                color: #0369a1;
-                border: 1px solid #cbd5e1;
-                border-radius: 4px;
-                padding: 6px 12px;
-                font-size: 12px;
-                font-weight: 600;
-                cursor: pointer;
-                display: inline-flex;
-                align-items: center;
-                gap: 6px;
-                margin-top: 12px;
-                margin-bottom: 8px;
-                transition: background-color 0.2s;
-                width: 100%;
-                box-sizing: border-box;
-            }
-            .metadata-toggle-btn:hover {
-                background-color: #e2e8f0;
-            }
-            .metadata-content-block {
-                display: none;
-                background-color: #f8fafc;
-                border: 1px solid #e2e8f0;
-                border-radius: 4px;
-                padding: 10px;
-                font-size: 11px;
-                margin-top: 6px;
-            }
-
             /* Estilização dos Controles OpenLayers */
             .ol-control {
                 background-color: rgba(255, 255, 255, 0.88) !important;
@@ -601,19 +600,19 @@
                     </div>
                     
                     <div id="custom-info-body">
-                        <p style="margin: 0 0 10px 0;">Este geoportal consolida indicadores espaciais estruturados sob as diretrizes científicas da <strong>The Lancet Series on Urban Design, Transport and Health</strong> e do <strong>Global Observatory of Healthy and Sustainable Cities</strong>, avaliando o impacto do desenho urbano sobre a saúde pública na capital paulista.</p>
+                        <p style="margin: 0 0 8px 0;">Este geoportal consolida indicadores espaciais estruturados sob as diretrizes científicas da <strong>The Lancet Series on Urban Design, Transport and Health</strong> e do <strong>Global Observatory of Healthy and Sustainable Cities</strong>, avaliando o impacto do desenho urbano sobre a saúde pública na capital paulista.</p>
                         
-                        <h4 style="font-size: 12.5px; color: #1e293b; margin: 10px 0 4px 0;">Resumo dos Indicadores Temáticos:</h4>
-                        <ul style="margin: 0 0 10px 0; padding-left: 18px; font-size: 11.5px;">
-                            <li><strong>Daily Living (Z-global e Local):</strong> Mede o acesso por caminhada a destinos essenciais de cotidiano (comércio, serviços e transporte) em raios de proximidade.</li>
-                            <li><strong>Acesso a Alimentos Frescos (500m):</strong> Avalia a proporção da população com cobertura caminhável a feiras, sacolões e mercados de hortifrútis.</li>
-                            <li><strong>Caminhabilidade (Parâmetros Local e Global):</strong> Índice composto por densidade de interseções viárias, densidade residencial e diversidade de destinos.</li>
-                            <li><strong>Densidade Populacional (habitantes/km²):</strong> Concentração demográfica que fundamenta a sustentabilidade de redes de transporte público.</li>
-                            <li><strong>Rede de Atenção à Saúde (CRS, STS e UBS):</strong> Unidades territoriais e áreas de abrangência das Unidades Básicas de Saúde da SMS-SP.</li>
+                        <h4 style="font-size: 12px; color: #1e293b; margin: 8px 0 3px 0;">Resumo dos Indicadores Temáticos:</h4>
+                        <ul style="margin: 0 0 8px 0; padding-left: 18px; font-size: 11.5px;">
+                            <li><strong>Daily Living (Z-global e Local):</strong> Mede o acesso por caminhada a destinos essenciais de cotidiano (comércio, serviços e transporte) em raios de proximidade. O índice em Z-Score compara São Paulo com o padrão de referência de 25 cidades globais e com a média intraurbana local.</li>
+                            <li><strong>Acesso a Alimentos Frescos (500m):</strong> Avalia a proporção da população com cobertura caminhável a feiras, sacolões e mercados de hortifrútis, combatendo desertos alimentares e promovendo segurança nutricional.</li>
+                            <li><strong>Caminhabilidade (Parâmetros Local e Global):</strong> Índice composto por densidade de interseções viárias, densidade residencial e diversidade de destinos, mensurando a propensão ao deslocamento a pé e vida ativa.</li>
+                            <li><strong>Densidade Populacional (habitantes/km²):</strong> Concentração demográfica (hab./km²) que fundamenta a sustentabilidade de redes de transporte público e serviços de proximidade.</li>
+                            <li><strong>Rede de Atenção à Saúde (CRS, STS e UBS):</strong> Unidades territoriais e áreas de abrangência das Unidades Básicas de Saúde da SMS-SP para planejamento e vigilância epidemiológica.</li>
                         </ul>
 
-                        <p style="margin: 0 0 10px 0;">
-                            📄 Consulte o desempenho detalhado no 
+                        <p style="margin: 0 0 8px 0;">
+                            📄 Consulte o desempenho detalhado da capital no 
                             <a href="https://www.healthysustainablecities.org/Sao-Paulo/" target="_blank" rel="noopener noreferrer">Scorecard Oficial de São Paulo (Abrir em nova guia)</a>.
                         </p>
 
@@ -625,10 +624,12 @@
                         <div id="metadata-content" class="metadata-content-block">
                             <strong>Global indicator data from the Global Healthy and Sustainable City Indicator Study Collaboration</strong><br>
                             21 June 2021<br>
-                            Output data prepared for analysis of 25 diverse global cities included in the Global Healthy and Sustainable City Indicator Study Collaboration study.<br>
+                            Output data prepared for analysis of 25 diverse global cities included in the Global Healthy and Sustainable City Indicator Study Collaboration study. The dataset will be described in detail in a forthcoming publication (under review, September 2021).<br>
+                            Data outputs were generated through use of the global-indicators software tool, designed for this study and available from:<br>
                             <a href="https://github.com/global-healthy-liveable-cities/global-indicators" target="_blank" rel="noopener noreferrer">https://github.com/global-healthy-liveable-cities/global-indicators</a><br>
-                            Liu, S., et al. (2021), A Generalized Framework for Measuring Pedestrian Accessibility around the World Using Open Data. Geogr Anal. <a href="https://doi.org/10.1111/gean.12290" target="_blank" rel="noopener noreferrer">https://doi.org/10.1111/gean.12290</a><br>
-                            Open Database License: <a href="http://opendatacommons.org/licenses/odbl/1.0/" target="_blank" rel="noopener noreferrer">http://opendatacommons.org/licenses/odbl/1.0/</a>
+                            Further detail on the methods used is provided in the following publication:<br>
+                            Liu, S., Higgs, C., Arundel, J., Boeing, G., Cerdera, N., Moctezuma, D., Cerin, E., Adlakha, D., Lowe, M. and Giles-Corti, B. (2021), A Generalized Framework for Measuring Pedestrian Accessibility around the World Using Open Data. Geogr Anal. <a href="https://doi.org/10.1111/gean.12290" target="_blank" rel="noopener noreferrer">https://doi.org/10.1111/gean.12290</a><br>
+                            This database is made available under the Open Database License: <a href="http://opendatacommons.org/licenses/odbl/1.0/" target="_blank" rel="noopener noreferrer">http://opendatacommons.org/licenses/odbl/1.0/</a>. Any rights in individual contents of the database are licensed under the Database Contents License: <a href="http://opendatacommons.org/licenses/dbcl/1.0/" target="_blank" rel="noopener noreferrer">http://opendatacommons.org/licenses/dbcl/1.0/</a>
                         </div>
                     </div>
                 </div>
@@ -815,6 +816,7 @@
         <script src="./styles/Caminhabilidadeparmetrolocal_6_style.js"></script>
         <script src="./styles/Caminhabilidadeparmetroglobal_7_style.js"></script>
         <script src="./styles/Densidadepopulacional_8_style.js"></script>
+        <script src="./styles/CoordenadoriaRegionaldeSade_9_style.js"></script>
         <script src="./styles/SupervisoTcnicadeSade_10_style.js"></script>
         <script src="./styles/readeabrangnciadeUBS_11_style.js"></script>
 
@@ -830,7 +832,7 @@
                 // 0. CONFIGURAÇÃO DOS MAPAS-BASE (Voyager, Positron, Google Satélite)
                 // ==========================================
                 if (typeof map !== 'undefined') {
-                    // Adiciona a camada de Satélite do Google caso não exista no array de camadas
+                    // Adiciona a camada de Satélite do Google
                     var googleSatLayer = new ol.layer.Tile({
                         title: 'Google Satélite',
                         visible: false,
@@ -857,7 +859,6 @@
                         }
                     });
 
-                    // Fallback para o primeiro tile se o Voyager não tiver sido nomeado exatamente assim no qgis2web
                     if (!cartoVoyagerLayer && layersArray.length > 1) {
                         cartoVoyagerLayer = layersArray[1];
                     }
@@ -895,7 +896,7 @@
                         if (bodyEl.style.display === 'none') {
                             bodyEl.style.display = 'block';
                             minimizeBtn.innerText = 'Minimizar';
-                            infoPanel.style.width = '450px';
+                            infoPanel.style.width = '480px';
                         } else {
                             bodyEl.style.display = 'none';
                             minimizeBtn.innerText = 'Expandir';
