@@ -1151,6 +1151,7 @@
         <script src="./styles/Caminhabilidadeparmetrolocal_6_style.js"></script>
         <script src="./styles/Caminhabilidadeparmetroglobal_7_style.js"></script>
         <script src="./styles/Densidadepopulacional_8_style.js"></script>
+        <script src="./styles/CoordenadoriaRegionaldeSade_9_style.js"></script>
         <script src="./styles/SupervisoTcnicadeSade_10_style.js"></script>
         <script src="./styles/readeabrangnciadeUBS_11_style.js"></script>
 
@@ -1159,7 +1160,7 @@
         <script src="./resources/Autolinker.min.js"></script>
         <script src="./resources/qgis2web.js"></script>
 
-        <!-- Scripts de Customização: Mapas-Base, Painel "i", Busca UBS, Gerenciador, Popup Hierárquico e Interação Unificada de Acordeões -->
+        <!-- Scripts de Customização: Mapas-Base, Painel "i", Busca UBS, Gerenciador, Popup Hierárquico e Acordeões Unificados -->
         <script>
             window.addEventListener('load', function() {
                 // ==========================================
@@ -1700,7 +1701,6 @@
                     }
                 }
 
-                // Vinculando o clique no cabeçalho inteiro (ou título) e no botão +/-
                 var accordions = [
                     { header: 'toggle-section-basemap', content: 'content-section-basemap', btn: 'btn-collapse-basemap' },
                     { header: 'toggle-section-local', content: 'content-section-local', btn: 'btn-collapse-local' },
@@ -1713,7 +1713,7 @@
                     var btnEl = document.getElementById(acc.btn);
                     if (btnEl) {
                         btnEl.addEventListener('click', function(e) {
-                            e.stopPropagation(); // Evita conflito duplo ao clicar diretamente no botão
+                            e.stopPropagation();
                             var contentEl = document.getElementById(acc.content);
                             if (contentEl.style.display === 'none' || contentEl.style.display === '') {
                                 contentEl.style.display = 'block';
