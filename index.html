@@ -353,10 +353,22 @@
                 overflow-y: auto;
                 flex: 1;
             }
+            
+            /* Cada Seção Interna agora pode ser destacada/flutuante via cruzeta */
             .sidebar-section {
                 margin-bottom: 12px;
                 border-bottom: 1px solid #f1f5f9;
                 padding-bottom: 10px;
+                background: #ffffff;
+                border-radius: 4px;
+            }
+            .sidebar-section.floating {
+                position: absolute;
+                z-index: 3000;
+                width: 340px;
+                box-shadow: 0 8px 24px rgba(0,0,0,0.22);
+                border: 1px solid #0284c7;
+                padding: 8px;
             }
             .sidebar-section:last-child {
                 border-bottom: none;
@@ -364,7 +376,7 @@
                 padding-bottom: 0;
             }
 
-            /* Cabeçalho Retrátil das Seções (Acordeão Interno) */
+            /* Cabeçalho Retrátil das Seções com Ícone de Arraste (Cruzeta) */
             .sidebar-section-header {
                 display: flex;
                 justify-content: space-between;
@@ -375,15 +387,32 @@
                 letter-spacing: 0.5px;
                 color: #64748b;
                 margin-bottom: 6px;
-                cursor: pointer;
                 user-select: none;
-                padding: 2px 4px;
+                padding: 3px 6px;
                 background: #f8fafc;
                 border-radius: 3px;
             }
-            .sidebar-section-header:hover {
-                background: #f1f5f9;
+            .sidebar-section-header-left {
+                display: flex;
+                align-items: center;
+                gap: 6px;
+                flex: 1;
+                cursor: pointer;
+            }
+            .sidebar-section-header-left:hover {
                 color: #0284c7;
+            }
+            .section-drag-handle {
+                cursor: grab;
+                color: #94a3b8;
+                padding: 2px 4px;
+                font-size: 11px;
+            }
+            .section-drag-handle:hover {
+                color: #0284c7;
+            }
+            .section-drag-handle:active {
+                cursor: grabbing;
             }
             .section-collapse-btn {
                 background: #e2e8f0;
@@ -814,7 +843,7 @@
                 </div>
             </div>
 
-            <!-- PAINEL DE CONTROLE UNIFICADO (LATERAL DIREITO) -->
+            <!-- PAINEL DE CONTROLE UNIFICADO (LATERAL DIREITO COM BLOCOS INDEPENDENTES ARRASTÁVEIS) -->
             <div id="control-sidebar">
                 <div class="sidebar-header" id="sidebar-drag-handle">
                     <h3 class="sidebar-title">
@@ -825,10 +854,13 @@
 
                 <div class="sidebar-body" id="sidebar-body-content">
                     
-                    <!-- SEÇÃO 1: MAPAS-BASE (1º ITEM, INICIA CONTRAÍDO) -->
-                    <div class="sidebar-section">
-                        <div class="sidebar-section-header" id="toggle-section-basemap">
-                            <span>Mapas-Base</span>
+                    <!-- SEÇÃO 1: MAPAS-BASE (INDEPENDENTE / ARRASTÁVEL) -->
+                    <div class="sidebar-section" id="section-basemap">
+                        <div class="sidebar-section-header">
+                            <div class="sidebar-section-header-left" id="toggle-section-basemap">
+                                <span class="section-drag-handle" title="Clique e arraste este bloco independentemente"><i class="fas fa-arrows-alt"></i></span>
+                                <span>Mapas-Base</span>
+                            </div>
                             <button type="button" class="section-collapse-btn" id="btn-collapse-basemap">+</button>
                         </div>
                         <div class="sidebar-section-content" id="content-section-basemap">
@@ -846,10 +878,13 @@
                         </div>
                     </div>
 
-                    <!-- SEÇÃO 2: INDICADORES E UNIDADES DA SAÚDE (2º ITEM, INICIA CONTRAÍDO) -->
-                    <div class="sidebar-section">
-                        <div class="sidebar-section-header" id="toggle-section-local">
-                            <span>Indicadores e unidades territoriais da Saúde</span>
+                    <!-- SEÇÃO 2: INDICADORES E UNIDADES DA SAÚDE (INDEPENDENTE / ARRASTÁVEL) -->
+                    <div class="sidebar-section" id="section-local">
+                        <div class="sidebar-section-header">
+                            <div class="sidebar-section-header-left" id="toggle-section-local">
+                                <span class="section-drag-handle" title="Clique e arraste este bloco independentemente"><i class="fas fa-arrows-alt"></i></span>
+                                <span>Indicadores e unidades territoriais da Saúde</span>
+                            </div>
                             <button type="button" class="section-collapse-btn" id="btn-collapse-local">+</button>
                         </div>
                         <div class="sidebar-section-content" id="content-section-local">
@@ -857,10 +892,13 @@
                         </div>
                     </div>
 
-                    <!-- SEÇÃO 3: CAMADAS DO GEOSAMPA (3º ITEM, INICIA CONTRAÍDO, 8 ABAS EM 2 LINHAS) -->
-                    <div class="sidebar-section">
-                        <div class="sidebar-section-header" id="toggle-section-geosampa">
-                            <span>GeoSampa (WMS)</span>
+                    <!-- SEÇÃO 3: CAMADAS DO GEOSAMPA (INDEPENDENTE / ARRASTÁVEL) -->
+                    <div class="sidebar-section" id="section-geosampa">
+                        <div class="sidebar-section-header">
+                            <div class="sidebar-section-header-left" id="toggle-section-geosampa">
+                                <span class="section-drag-handle" title="Clique e arraste este bloco independentemente"><i class="fas fa-arrows-alt"></i></span>
+                                <span>GeoSampa (WMS)</span>
+                            </div>
                             <button type="button" class="section-collapse-btn" id="btn-collapse-geosampa">+</button>
                         </div>
                         <div class="sidebar-section-content" id="content-section-geosampa">
@@ -953,7 +991,7 @@
                                 </select>
                             </div>
 
-                            <!-- Conteúdo da Aba: Áreas Verdes (Com Arborização e Cobertura Vegetal) -->
+                            <!-- Conteúdo da Aba: Áreas Verdes -->
                             <div id="tab-verde" class="geosampa-tab-content">
                                 <select id="geosampa-select-verde" class="geosampa-layer-select">
                                     <option value="">-- Selecione Áreas Verdes --</option>
@@ -965,7 +1003,7 @@
                                 </select>
                             </div>
 
-                            <!-- Conteúdo da Aba: Demais Camadas (Com uso_predominante_solo_2014_60) -->
+                            <!-- Conteúdo da Aba: Demais Camadas -->
                             <div id="tab-demais" class="geosampa-tab-content">
                                 <select id="geosampa-select-demais" class="geosampa-layer-select">
                                     <option value="">-- Selecione Demais Camadas GeoSampa --</option>
@@ -998,10 +1036,13 @@
                         </div>
                     </div>
 
-                    <!-- SEÇÃO 4: DADOS EXTERNOS E CAMADAS DO USUÁRIO (4º ITEM, INICIA CONTRAÍDO) -->
-                    <div class="sidebar-section">
-                        <div class="sidebar-section-header" id="toggle-section-user">
-                            <span>Dados Externos e Camadas do Usuário</span>
+                    <!-- SEÇÃO 4: DADOS EXTERNOS E CAMADAS DO USUÁRIO (INDEPENDENTE / ARRASTÁVEL) -->
+                    <div class="sidebar-section" id="section-user">
+                        <div class="sidebar-section-header">
+                            <div class="sidebar-section-header-left" id="toggle-section-user">
+                                <span class="section-drag-handle" title="Clique e arraste este bloco independentemente"><i class="fas fa-arrows-alt"></i></span>
+                                <span>Dados Externos e Camadas do Usuário</span>
+                            </div>
                             <button type="button" class="section-collapse-btn" id="btn-collapse-user">+</button>
                         </div>
                         <div class="sidebar-section-content" id="content-section-user">
@@ -1033,7 +1074,7 @@
 
                             <!-- 3. Acordeão Retrátil para Hyperlinks de GetCapabilities na Base -->
                             <div class="user-layer-box">
-                                <div class="user-layer-subtitle" id="toggle-getcaps-box">
+                                <div class="user-layer-subtitle" id="toggle-getcaps-box" style="cursor: pointer;">
                                     <span><i class="fas fa-external-link-alt" style="color: #0284c7;"></i> Consulta de Servidores OGC (GetCapabilities)</span>
                                     <span id="getcaps-toggle-icon" style="font-weight: bold; font-size: 12px;">+</span>
                                 </div>
@@ -1119,7 +1160,7 @@
         <script src="./resources/Autolinker.min.js"></script>
         <script src="./resources/qgis2web.js"></script>
 
-        <!-- Scripts de Customização: Mapas-Base, Painel "i", Busca UBS, Gerenciador, Popup Hierárquico e Inserção Manual OGC -->
+        <!-- Scripts de Customização: Mapas-Base, Painel "i", Busca UBS, Gerenciador, Popup Hierárquico e Arrastabilidade dos Blocos -->
         <script>
             window.addEventListener('load', function() {
                 // ==========================================
@@ -1539,7 +1580,7 @@
 
                 setTimeout(buildLocalLayersControl, 400);
 
-                // Comportamento Arrastável (Drag) e Recolhível do Painel Direito
+                // Comportamento Principal do Painel e Arrastabilidade (Drag) dos Blocos Independentes via Cruzeta
                 var controlSidebar = document.getElementById('control-sidebar');
                 var sidebarDragHandle = document.getElementById('sidebar-drag-handle');
                 var sidebarToggleBtn = document.getElementById('sidebar-toggle-collapse-btn');
@@ -1592,6 +1633,52 @@
                     }
                 }
 
+                // Lógica de Arrastar Blocos Independentes (Cruzeta)
+                var sections = document.querySelectorAll('.sidebar-section');
+                sections.forEach(function(section) {
+                    var handle = section.querySelector('.section-drag-handle');
+                    if (!handle) return;
+
+                    var isDraggingSection = false;
+                    var secStartX, secStartY, secInitLeft, secInitTop;
+
+                    handle.addEventListener('mousedown', function(e) {
+                        isDraggingSection = true;
+                        secStartX = e.clientX;
+                        secStartY = e.clientY;
+
+                        var rect = section.getBoundingClientRect();
+                        if (!section.classList.contains('floating')) {
+                            section.style.width = rect.width + 'px';
+                            section.style.left = rect.left + 'px';
+                            section.style.top = rect.top + 'px';
+                            section.classList.add('floating');
+                        }
+
+                        secInitLeft = section.offsetLeft;
+                        secInitTop = section.offsetTop;
+
+                        document.addEventListener('mousemove', onSecMouseMove);
+                        document.addEventListener('mouseup', onSecMouseUp);
+                        e.preventDefault();
+                        e.stopPropagation();
+                    });
+
+                    function onSecMouseMove(e) {
+                        if (!isDraggingSection) return;
+                        var dx = e.clientX - secStartX;
+                        var dy = e.clientY - secStartY;
+                        section.style.left = (secInitLeft + dx) + 'px';
+                        section.style.top = (secInitTop + dy) + 'px';
+                    }
+
+                    function onSecMouseUp() {
+                        isDraggingSection = false;
+                        document.removeEventListener('mousemove', onSecMouseMove);
+                        document.removeEventListener('mouseup', onSecMouseUp);
+                    }
+                });
+
                 // ==========================================
                 // 4. ACORDEÕES INTERNOS INDEPENDENTES (TODOS CONTRAÍDOS POR PADRÃO)
                 // ==========================================
@@ -1600,7 +1687,7 @@
                     var contentEl = document.getElementById(contentId);
                     var btnEl = document.getElementById(btnId);
 
-                    if (toggleEl && contentEl && btnEl) {
+                    if (toggleEl && contentEl) {
                         toggleEl.addEventListener('click', function(e) {
                             e.preventDefault();
                             if (contentEl.style.display === 'none' || contentEl.style.display === '') {
