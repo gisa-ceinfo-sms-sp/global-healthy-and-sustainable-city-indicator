@@ -89,7 +89,13 @@
                 flex-shrink: 0;
                 display: flex;
                 align-items: center;
-                gap: 5px;
+                gap: 6px;
+            }
+            #github-logo-img {
+                width: 16px;
+                height: 16px;
+                object-fit: contain;
+                vertical-align: middle;
             }
             #map-footer a {
                 color: #0284c7;
@@ -306,12 +312,12 @@
                 margin-top: 4px;
             }
 
-            /* 6. Painel de Controle Lateral Direito Unificado (Modo Clean / Flutuante) */
+            /* 6. Painel de Controle Lateral Direito Ampliado (365px) para as 8 Abas */
             #control-sidebar {
                 position: absolute;
                 top: 8px;
                 right: 8px;
-                width: 325px;
+                width: 365px;
                 max-height: calc(100vh - 125px);
                 background: rgba(255, 255, 255, 0.98);
                 border: 1px solid #cbd5e1;
@@ -413,21 +419,21 @@
                 background: #f8fafc;
             }
 
-            /* Estilo das Abas (Tabs) do GeoSampa em Múltiplas Linhas */
+            /* Estilo das 8 Abas (Tabs) do GeoSampa em 2 Linhas Limpas */
             .geosampa-tabs {
                 display: flex;
                 flex-wrap: wrap;
-                gap: 2px;
+                gap: 3px;
                 margin-bottom: 6px;
                 background: #f1f5f9;
-                padding: 3px;
+                padding: 4px;
                 border-radius: 4px;
             }
             .geosampa-tab-btn {
-                flex: 1 1 30%;
+                flex: 1 1 23%;
                 background: transparent;
                 border: none;
-                padding: 4px 2px;
+                padding: 5px 2px;
                 font-size: 10px;
                 font-weight: 600;
                 color: #64748b;
@@ -849,14 +855,14 @@
                         </div>
                     </div>
 
-                    <!-- SEÇÃO 3: CAMADAS DO GEOSAMPA (3º ITEM, INICIA CONTRAÍDO) -->
+                    <!-- SEÇÃO 3: CAMADAS DO GEOSAMPA (3º ITEM, INICIA CONTRAÍDO, 8 ABAS EM 2 LINHAS) -->
                     <div class="sidebar-section">
                         <div class="sidebar-section-header" id="toggle-section-geosampa">
                             <span>GeoSampa (WMS)</span>
                             <button type="button" class="section-collapse-btn" id="btn-collapse-geosampa">+</button>
                         </div>
                         <div class="sidebar-section-content" id="content-section-geosampa">
-                            <!-- Abas do GeoSampa em Múltiplas Linhas -->
+                            <!-- 8 Abas do GeoSampa em 2 Linhas -->
                             <div class="geosampa-tabs">
                                 <button type="button" class="geosampa-tab-btn active" data-tab="tab-saude">Saúde</button>
                                 <button type="button" class="geosampa-tab-btn" data-tab="tab-esporte">Esporte</button>
@@ -865,6 +871,7 @@
                                 <button type="button" class="geosampa-tab-btn" data-tab="tab-habitacao">Habitação</button>
                                 <button type="button" class="geosampa-tab-btn" data-tab="tab-vulnerabilidade">Vulnerabilidade</button>
                                 <button type="button" class="geosampa-tab-btn" data-tab="tab-verde">Áreas Verdes</button>
+                                <button type="button" class="geosampa-tab-btn" data-tab="tab-demais">Demais Camadas</button>
                             </div>
 
                             <!-- Conteúdo da Aba: Saúde -->
@@ -880,7 +887,7 @@
                                 </select>
                             </div>
 
-                            <!-- Conteúdo da Aba: Esporte, Lazer e Recreação -->
+                            <!-- Conteúdo da Aba: Esporte -->
                             <div id="tab-esporte" class="geosampa-tab-content">
                                 <select id="geosampa-select-esporte" class="geosampa-layer-select">
                                     <option value="">-- Selecione Esporte e Lazer --</option>
@@ -892,7 +899,7 @@
                                 </select>
                             </div>
 
-                            <!-- Conteúdo da Aba: Mobilidade (CET) -->
+                            <!-- Conteúdo da Aba: Mobilidade -->
                             <div id="tab-mobilidade" class="geosampa-tab-content">
                                 <select id="geosampa-select-mobilidade" class="geosampa-layer-select">
                                     <option value="">-- Selecione Mobilidade --</option>
@@ -906,7 +913,7 @@
                                 </select>
                             </div>
 
-                            <!-- Conteúdo da Aba: Abastecimento e Alimentos -->
+                            <!-- Conteúdo da Aba: Alimentos -->
                             <div id="tab-alimentos" class="geosampa-tab-content">
                                 <select id="geosampa-select-alimentos" class="geosampa-layer-select">
                                     <option value="">-- Selecione Alimentos --</option>
@@ -933,24 +940,43 @@
                                 </select>
                             </div>
 
-                            <!-- Conteúdo da Aba: Vulnerabilidade e Riscos -->
+                            <!-- Conteúdo da Aba: Vulnerabilidade -->
                             <div id="tab-vulnerabilidade" class="geosampa-tab-content">
                                 <select id="geosampa-select-vulnerabilidade" class="geosampa-layer-select">
                                     <option value="">-- Selecione Vulnerabilidade --</option>
                                     <option value="geoportal:indice_paulista_vulnerabilidadesocial">Índice Paulista de Vulnerabilidade Social (IPVS)</option>
                                     <option value="geoportal:area_risco_geologico">Área de Risco Geológico</option>
-                                    <option value="geoportal:mancha_inundacao">Mancha de Inundação</option>
+                                    <option value="geoportal:mancha_inundacao_100">Mancha de Inundação (100 anos)</option>
                                     <option value="geoportal:risco_hidrologico">Risco Hidrológico</option>
                                 </select>
                             </div>
 
-                            <!-- Conteúdo da Aba: Áreas Verdes (Parques e Praças) -->
+                            <!-- Conteúdo da Aba: Áreas Verdes -->
                             <div id="tab-verde" class="geosampa-tab-content">
                                 <select id="geosampa-select-verde" class="geosampa-layer-select">
                                     <option value="">-- Selecione Áreas Verdes --</option>
                                     <option value="geoportal:pde_parque_municipal">Parques Municipais</option>
                                     <option value="geoportal:GEOSAMPA_cadparcs_parque_unidade_conservacao">Parques e Unidades de Conservação</option>
                                     <option value="geoportal:GEOSAMPA_v_praca_largo">Praças e Largos</option>
+                                </select>
+                            </div>
+
+                            <!-- Conteúdo da Aba: Demais Camadas (extraídas do GetCapabilities oficial) -->
+                            <div id="tab-demais" class="geosampa-tab-content">
+                                <select id="geosampa-select-demais" class="geosampa-layer-select">
+                                    <option value="">-- Selecione Demais Camadas --</option>
+                                    <option value="geoportal:Articulacao_Orto_2017">Índice das Ortofotos 2017</option>
+                                    <option value="geoportal:Articulacao_Orto_2020">Índice das Ortofotos 2020</option>
+                                    <option value="geoportal:Curva_Intermediaria">Curva Intermediária</option>
+                                    <option value="geoportal:Curva_Mestra">Curva Mestra</option>
+                                    <option value="geoportal:Energia">Energia (Torre e Linha de Alta Tensão)</option>
+                                    <option value="geoportal:MapaBase_Politico">MapaBase Político</option>
+                                    <option value="geoportal:MapaBase_Topografico">MapaBase Topográfico</option>
+                                    <option value="geoportal:Perimetro_Zoneamento">Perímetro Zona de Uso - Lei 13.885/04</option>
+                                    <option value="geoportal:bacia_hidrografica">Bacia Hidrográfica</option>
+                                    <option value="geoportal:distrito_municipal">Distrito</option>
+                                    <option value="geoportal:drenagem">Drenagem</option>
+                                    <option value="geoportal:massa_d_agua">Massa D'água</option>
                                 </select>
                             </div>
 
@@ -970,26 +996,20 @@
                         </div>
                         <div class="sidebar-section-content" id="content-section-user">
                             
-                            <!-- Catálogo Curado INDE / Federal / Estadual Expandido -->
+                            <!-- Consulta de Parâmetros / Links para GetCapabilities Externos -->
                             <div class="user-layer-box">
                                 <div class="user-layer-subtitle">
-                                    <i class="fas fa-landmark" style="color: #0284c7;"></i> Catálogo INDE e Órgãos Estaduais/Federais
+                                    <i class="fas fa-external-link-alt" style="color: #0284c7;"></i> Consulta de Servidores OGC (GetCapabilities)
                                 </div>
-                                <select id="inde-orgao-select" class="user-text-input">
-                                    <option value="">-- 1. Selecione o Órgão / Provedor --</option>
-                                    <option value="IBGE">IBGE - Instituto Brasileiro de Geografia e Estatística</option>
-                                    <option value="ANA">ANA - Agência Nacional de Águas e Saneamento Básico</option>
-                                    <option value="MMA">MMA - Ministério do Meio Ambiente</option>
-                                    <option value="FUNAI">FUNAI - Fundação Nacional dos Povos Indígenas</option>
-                                    <option value="INCRA">INCRA - Instituto Nacional de Colonização e Reforma Agrária</option>
-                                    <option value="IDESP">IDESP - Instituto de Desenvolvimento Econômico e Social de SP</option>
-                                    <option value="DATAGEO">DataGeo / IDEA-SP - Infraestrutura de Dados Espaciais de SP</option>
-                                    <option value="MS">IDE Ministério da Saúde - DATASUS / Fiocruz</option>
-                                </select>
-                                <select id="inde-camada-select" class="user-text-input" disabled>
-                                    <option value="">-- 2. Selecione a Camada Temática --</option>
-                                </select>
-                                <button id="inde-add-btn" type="button" style="width: 100%; background: #0284c7; color: #ffffff; border: none; border-radius: 4px; padding: 5px 8px; cursor: pointer; font-size: 11px; font-weight: 600;">Adicionar Camada Selecionada</button>
+                                <div style="font-size: 10.5px; color: #475569; margin-bottom: 5px; line-height: 1.4;">
+                                    Abra em outra aba para consultar os parâmetros e insira abaixo:
+                                </div>
+                                <div style="display: flex; flex-direction: column; gap: 3px; font-size: 11px;">
+                                    <a href="https://geoservicos.ibge.gov.br/geoserver/wms?service=WMS&version=1.3.0&request=GetCapabilities" target="_blank" rel="noopener noreferrer" style="color: #0284c7; text-decoration: underline;">🔗 IBGE WMS GetCapabilities</a>
+                                    <a href="https://geoserver.funai.gov.br/geoserver/Funai/wms?service=WMS&version=1.3.0&request=GetCapabilities" target="_blank" rel="noopener noreferrer" style="color: #0284c7; text-decoration: underline;">🔗 FUNAI WMS GetCapabilities</a>
+                                    <a href="https://ide.saude.gov.br/geoserver/wms?service=WMS&version=1.3.0&request=GetCapabilities" target="_blank" rel="noopener noreferrer" style="color: #0284c7; text-decoration: underline;">🔗 IDE Ministério da Saúde GetCapabilities</a>
+                                    <a href="https://datageo.ambiente.sp.gov.br/ide/services/VETOR/SIGAM_APROV_USO_SOLO/MapServer/WMSServer?service=WMS&version=1.3.0&request=GetCapabilities" target="_blank" rel="noopener noreferrer" style="color: #0284c7; text-decoration: underline;">🔗 DataGeo SP WMS GetCapabilities</a>
+                                </div>
                             </div>
 
                             <!-- Importação Local (KML, GeoJSON, Shapefile .zip) -->
@@ -1004,16 +1024,16 @@
                             <!-- Conexão OGC Manual (WMS / WFS) -->
                             <div class="user-layer-box">
                                 <div class="user-layer-subtitle">
-                                    <i class="fas fa-globe" style="color: #0284c7;"></i> Conectar Serviço OGC Manual (WMS / WFS)
+                                    <i class="fas fa-globe" style="color: #0284c7;"></i> Inserção Manual de Serviço OGC (WMS / WFS)
                                 </div>
                                 <input type="text" id="user-ogc-url" class="user-text-input" placeholder="URL do serviço (ex: https://.../geoserver/wms)">
-                                <input type="text" id="user-ogc-layer" class="user-text-input" placeholder="Nome da camada (ex: workspace:camada)">
+                                <input type="text" id="user-ogc-layer" class="user-text-input" placeholder="Nome técnico da camada (ex: workspace:camada)">
                                 <div style="display: flex; gap: 5px; align-items: center;">
                                     <select id="user-ogc-type" class="user-text-input" style="width: 85px; margin-bottom: 0; padding: 4px;">
                                         <option value="WMS">WMS</option>
                                         <option value="WFS">WFS</option>
                                     </select>
-                                    <button id="user-ogc-add-btn" type="button" style="flex: 1; background: #0284c7; color: #ffffff; border: none; border-radius: 4px; padding: 5px 8px; cursor: pointer; font-size: 11px; font-weight: 600;">Conectar</button>
+                                    <button id="user-ogc-add-btn" type="button" style="flex: 1; background: #0284c7; color: #ffffff; border: none; border-radius: 4px; padding: 5px 8px; cursor: pointer; font-size: 11px; font-weight: 600;">Conectar Camada</button>
                                 </div>
                             </div>
 
@@ -1032,7 +1052,7 @@
             </div>
         </div>
 
-        <!-- Rodapé Institucional Atualizado -->
+        <!-- Rodapé Institucional Atualizado com o Logo PNG do GitHub Redimensionado -->
         <footer id="map-footer">
             <div id="map-footer-left">
                 <div>
@@ -1043,7 +1063,7 @@
                 </div>
             </div>
             <div id="map-footer-right">
-                <i class="fab fa-github" style="font-size: 14px; color: #0f172a;"></i>
+                <img id="github-logo-img" src="https://raw.githubusercontent.com/gisa-ceinfo-sms-sp/global-healthy-and-sustainable-city-indicator/refs/heads/main/resources/logo_github_redondo.png" alt="GitHub Logo">
                 <span>Código-fonte e hospedagem via <a href="https://github.com/gisa-ceinfo-sms-sp/global-healthy-and-sustainable-city-indicator" target="_blank" rel="noopener noreferrer">GitHub</a></span>
             </div>
         </footer>
@@ -1086,7 +1106,7 @@
         <script src="./resources/Autolinker.min.js"></script>
         <script src="./resources/qgis2web.js"></script>
 
-        <!-- Scripts de Customização: Mapas-Base, Painel "i", Busca UBS, Gerenciador, Popup Hierárquico, INDE Expandido e Dados Externos -->
+        <!-- Scripts de Customização: Mapas-Base, Painel "i", Busca UBS, Gerenciador, Popup Hierárquico e Inserção Manual OGC -->
         <script>
             window.addEventListener('load', function() {
                 // ==========================================
@@ -1587,7 +1607,7 @@
                 setupAccordion('toggle-section-user', 'content-section-user', 'btn-collapse-user');
 
                 // ==========================================
-                // 5. ABAS (TABS) DO GEOSAMPA (MÚLTIPLAS LINHAS)
+                // 5. ABAS (TABS) DO GEOSAMPA (8 ABAS EM 2 LINHAS)
                 // ==========================================
                 var tabBtns = document.querySelectorAll('.geosampa-tab-btn');
                 tabBtns.forEach(function(btn) {
@@ -1642,7 +1662,7 @@
                     'geoportal:equipamento_saude_outros': 'https://metadados.geosampa.prefeitura.sp.gov.br/geonetwork/srv/por/catalog.search#/search?any=saude',
                     'geoportal:indice_paulista_vulnerabilidadesocial': 'https://metadados.geosampa.prefeitura.sp.gov.br/geonetwork/srv/por/catalog.search#/search?any=vulnerabilidade%20social',
                     'geoportal:area_risco_geologico': 'https://metadados.geosampa.prefeitura.sp.gov.br/geonetwork/srv/por/catalog.search#/search?any=risco%20geologico',
-                    'geoportal:mancha_inundacao': 'https://metadados.geosampa.prefeitura.sp.gov.br/geonetwork/srv/por/catalog.search#/search?any=inundacao',
+                    'geoportal:mancha_inundacao_100': 'https://metadados.geosampa.prefeitura.sp.gov.br/geonetwork/srv/por/catalog.search#/search?any=inundacao',
                     'geoportal:risco_hidrologico': 'https://metadados.geosampa.prefeitura.sp.gov.br/geonetwork/srv/por/catalog.search#/search?any=risco%20hidrologico',
                     'geoportal:habi_acao_regularizacao2geosampa': 'https://metadados.geosampa.prefeitura.sp.gov.br/geonetwork/srv/por/catalog.search#/search?any=regularizacao%20fundiaria',
                     'geoportal:habi_cortico2geosampa': 'https://metadados.geosampa.prefeitura.sp.gov.br/geonetwork/srv/por/catalog.search#/search?any=cortico',
@@ -1665,7 +1685,7 @@
                     'geoportal:rodizio_municipal',
                     'geoportal:indice_paulista_vulnerabilidadesocial',
                     'geoportal:area_risco_geologico',
-                    'geoportal:mancha_inundacao',
+                    'geoportal:mancha_inundacao_100',
                     'geoportal:risco_hidrologico',
                     'geoportal:habi_acao_regularizacao2geosampa',
                     'geoportal:habi_cortico2geosampa',
@@ -1914,123 +1934,8 @@
                 }, 800);
 
                 // ==========================================
-                // 8. DADOS EXTERNOS, CATÁLOGO EXPANDIDO INDE / ESTADUAL / FEDERAL E CAMADAS DO USUÁRIO
+                // 8. DADOS EXTERNOS E INSERÇÃO MANUAL OGC
                 // ==========================================
-                var indeCatalog = {
-                    'IBGE': {
-                        url: 'https://geoservicos.ibge.gov.br/geoserver/wms',
-                        type: 'WMS',
-                        layers: [
-                            { name: 'CGEO:ANDIMA2022_01_Municipios', title: 'Municípios do Brasil (IBGE)' },
-                            { name: 'CGEO:ANDIMA2022_02_UnidadesFederacao', title: 'Unidades da Federação (IBGE)' },
-                            { name: 'CGMAT:pb_2022_setores_censitarios', title: 'Malha de Setores Censitários (IBGE)' },
-                            { name: 'CREN:biomas_250mil', title: 'Biomas Brasileiros 1:250.000 (IBGE)' }
-                        ]
-                    },
-                    'ANA': {
-                        url: 'https://www.snirh.gov.br/arcgis/services/SNIRH/2016/MapServer/WMSServer',
-                        type: 'WMS',
-                        layers: [
-                            { name: '0', title: 'Massas d\'Água (ANA)' },
-                            { name: '1', title: 'Cursos d\'Água / Hidrografia (ANA)' },
-                            { name: '2', title: 'Regiões Hidrográficas (ANA)' }
-                        ]
-                    },
-                    'MMA': {
-                        url: 'http://mapas.mma.gov.br/cgi-bin/mapserv?map=/opt/www/html/webservices/ucs.map',
-                        type: 'WMS',
-                        layers: [
-                            { name: 'ucstodas', title: 'Unidades de Conservação (MMA)' }
-                        ]
-                    },
-                    'FUNAI': {
-                        url: 'https://geoserver.funai.gov.br/geoserver/Funai/wms',
-                        type: 'WMS',
-                        layers: [
-                            { name: 'Funai:tis_poligonais', title: 'Terras Indígenas Homologadas e em Estudo (FUNAI)' },
-                            { name: 'Funai:aldeias', title: 'Aldeias Indígenas (FUNAI)' }
-                        ]
-                    },
-                    'INCRA': {
-                        url: 'http://acervofundiario.incra.gov.br/i3geo/ogc.php?tema=quilombolas',
-                        type: 'WMS',
-                        layers: [
-                            { name: 'quilombolas', title: 'Territórios Quilombolas (INCRA)' },
-                            { name: 'assentamentos', title: 'Projetos de Assentamento (INCRA)' }
-                        ]
-                    },
-                    'IDESP': {
-                        url: 'https://www.idesp.sp.gov.br/geoserver/wms',
-                        type: 'WMS',
-                        layers: [
-                            { name: 'idesp:municipios_sp', title: 'Municípios do Estado de São Paulo (IDESP)' },
-                            { name: 'idesp:regioes_administrativas_sp', title: 'Regiões Administrativas de SP (IDESP)' }
-                        ]
-                    },
-                    'DATAGEO': {
-                        url: 'https://datageo.ambiente.sp.gov.br/ide/services/VETOR/SIGAM_APROV_USO_SOLO/MapServer/WMSServer',
-                        type: 'WMS',
-                        layers: [
-                            { name: '0', title: 'Uso do Solo e Vegetação - DataGeo SP (SIGAM)' }
-                        ]
-                    },
-                    'MS': {
-                        url: 'https://ide.saude.gov.br/geoserver/wms',
-                        type: 'WMS',
-                        layers: [
-                            { name: 'ms:estabelecimentos_saude', title: 'Estabelecimentos de Saúde - Brasil (IDE Ministério da Saúde)' },
-                            { name: 'ms:regioes_saude', title: 'Regiões de Saúde (IDE Ministério da Saúde)' }
-                        ]
-                    }
-                };
-
-                var indeOrgaoEl = document.getElementById('inde-orgao-select');
-                var indeCamadaEl = document.getElementById('inde-camada-select');
-                var indeAddBtn = document.getElementById('inde-add-btn');
-
-                if (indeOrgaoEl && indeCamadaEl) {
-                    indeOrgaoEl.addEventListener('change', function() {
-                        var orgaoKey = this.value;
-                        indeCamadaEl.innerHTML = '<option value="">-- 2. Selecione a Camada Temática --</option>';
-                        if (!orgaoKey || !indeCatalog[orgaoKey]) {
-                            indeCamadaEl.disabled = true;
-                            return;
-                        }
-                        indeCatalog[orgaoKey].layers.forEach(function(lyr) {
-                            var opt = document.createElement('option');
-                            opt.value = lyr.name;
-                            opt.textContent = lyr.title;
-                            indeCamadaEl.appendChild(opt);
-                        });
-                        indeCamadaEl.disabled = false;
-                    });
-                }
-
-                if (indeAddBtn && indeOrgaoEl && indeCamadaEl) {
-                    indeAddBtn.addEventListener('click', function() {
-                        var orgaoKey = indeOrgaoEl.value;
-                        var layerName = indeCamadaEl.value;
-                        if (!orgaoKey || !layerName) {
-                            alert('Selecione o órgão provedor e a camada temática.');
-                            return;
-                        }
-                        var provider = indeCatalog[orgaoKey];
-                        var layerTitle = indeCamadaEl.options[indeCamadaEl.selectedIndex].text;
-
-                        var extWmsLayer = new ol.layer.Image({
-                            title: 'Fonte (' + orgaoKey + '): ' + layerTitle,
-                            opacity: 0.85,
-                            source: new ol.source.ImageWMS({
-                                url: provider.url,
-                                params: { 'LAYERS': layerName, 'VERSION': '1.3.0', 'FORMAT': 'image/png', 'TRANSPARENT': true },
-                                ratio: 1
-                            })
-                        });
-
-                        registerUserLayer('Fonte (' + orgaoKey + '): ' + layerTitle, extWmsLayer, null);
-                    });
-                }
-
                 var fileUploadEl = document.getElementById('user-file-upload');
                 var ogcUrlEl = document.getElementById('user-ogc-url');
                 var ogcLayerEl = document.getElementById('user-ogc-layer');
