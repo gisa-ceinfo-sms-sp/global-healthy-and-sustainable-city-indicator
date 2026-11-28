@@ -991,7 +991,7 @@
                                 </select>
                             </div>
 
-                            <!-- Conteúdo da Aba: Áreas Verdes -->
+                            <!-- Conteúdo da Aba: Áreas Verdes (Com Arborização e Cobertura Vegetal) -->
                             <div id="tab-verde" class="geosampa-tab-content">
                                 <select id="geosampa-select-verde" class="geosampa-layer-select">
                                     <option value="">-- Selecione Áreas Verdes --</option>
@@ -1003,7 +1003,7 @@
                                 </select>
                             </div>
 
-                            <!-- Conteúdo da Aba: Demais Camadas -->
+                            <!-- Conteúdo da Aba: Demais Camadas (Com uso_predominante_solo_2014_60) -->
                             <div id="tab-demais" class="geosampa-tab-content">
                                 <select id="geosampa-select-demais" class="geosampa-layer-select">
                                     <option value="">-- Selecione Demais Camadas GeoSampa --</option>
@@ -1151,7 +1151,6 @@
         <script src="./styles/Caminhabilidadeparmetrolocal_6_style.js"></script>
         <script src="./styles/Caminhabilidadeparmetroglobal_7_style.js"></script>
         <script src="./styles/Densidadepopulacional_8_style.js"></script>
-        <script src="./styles/CoordenadoriaRegionaldeSade_9_style.js"></script>
         <script src="./styles/SupervisoTcnicadeSade_10_style.js"></script>
         <script src="./styles/readeabrangnciadeUBS_11_style.js"></script>
 
@@ -1160,7 +1159,7 @@
         <script src="./resources/Autolinker.min.js"></script>
         <script src="./resources/qgis2web.js"></script>
 
-        <!-- Scripts de Customização: Mapas-Base, Painel "i", Busca UBS, Gerenciador, Popup Hierárquico e Arrastabilidade dos Blocos -->
+        <!-- Scripts de Customização: Mapas-Base, Painel "i", Busca UBS, Gerenciador, Popup Hierárquico e Interação Unificada de Acordeões -->
         <script>
             window.addEventListener('load', function() {
                 // ==========================================
@@ -1680,15 +1679,15 @@
                 });
 
                 // ==========================================
-                // 4. ACORDEÕES INTERNOS INDEPENDENTES (TODOS CONTRAÍDOS POR PADRÃO)
+                // 4. ACORDEÕES INTERNOS UNIFICADOS (CLIQUE NO TÍTULO OU NO BOTÃO + / -)
                 // ==========================================
-                function setupAccordion(toggleId, contentId, btnId) {
-                    var toggleEl = document.getElementById(toggleId);
+                function setupAccordion(headerId, contentId, btnId) {
+                    var headerEl = document.getElementById(headerId);
                     var contentEl = document.getElementById(contentId);
                     var btnEl = document.getElementById(btnId);
 
-                    if (toggleEl && contentEl) {
-                        toggleEl.addEventListener('click', function(e) {
+                    if (headerEl && contentEl) {
+                        headerEl.addEventListener('click', function(e) {
                             e.preventDefault();
                             if (contentEl.style.display === 'none' || contentEl.style.display === '') {
                                 contentEl.style.display = 'block';
@@ -1701,10 +1700,31 @@
                     }
                 }
 
-                setupAccordion('toggle-section-basemap', 'content-section-basemap', 'btn-collapse-basemap');
-                setupAccordion('toggle-section-local', 'content-section-local', 'btn-collapse-local');
-                setupAccordion('toggle-section-geosampa', 'content-section-geosampa', 'btn-collapse-geosampa');
-                setupAccordion('toggle-section-user', 'content-section-user', 'btn-collapse-user');
+                // Vinculando o clique no cabeçalho inteiro (ou título) e no botão +/-
+                var accordions = [
+                    { header: 'toggle-section-basemap', content: 'content-section-basemap', btn: 'btn-collapse-basemap' },
+                    { header: 'toggle-section-local', content: 'content-section-local', btn: 'btn-collapse-local' },
+                    { header: 'toggle-section-geosampa', content: 'content-section-geosampa', btn: 'btn-collapse-geosampa' },
+                    { header: 'toggle-section-user', content: 'content-section-user', btn: 'btn-collapse-user' }
+                ];
+
+                accordions.forEach(function(acc) {
+                    setupAccordion(acc.header, acc.content, acc.btn);
+                    var btnEl = document.getElementById(acc.btn);
+                    if (btnEl) {
+                        btnEl.addEventListener('click', function(e) {
+                            e.stopPropagation(); // Evita conflito duplo ao clicar diretamente no botão
+                            var contentEl = document.getElementById(acc.content);
+                            if (contentEl.style.display === 'none' || contentEl.style.display === '') {
+                                contentEl.style.display = 'block';
+                                btnEl.innerText = '-';
+                            } else {
+                                contentEl.style.display = 'none';
+                                btnEl.innerText = '+';
+                            }
+                        });
+                    }
+                });
 
                 // Acordeão específico para os links de GetCapabilities
                 var toggleGetCapsBox = document.getElementById('toggle-getcaps-box');
