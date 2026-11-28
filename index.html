@@ -168,14 +168,14 @@
                 color: #0284c7;
             }
 
-            /* 5. Painel de Informações Metodológicas (Canto Superior Esquerdo, Abaixo da Busca) */
+            /* 5. Painel de Informações Metodológicas ("i") - Posicionado à Esquerda abaixo da busca, inicia expandido */
             #custom-info-container {
                 position: absolute;
                 top: 56px;
                 left: 50px;
                 z-index: 2000;
-                max-width: 520px;
-                width: 480px;
+                max-width: 600px;
+                width: 560px;
             }
             #custom-info-panel {
                 display: block;
@@ -184,11 +184,11 @@
                 border: 1px solid #cbd5e1;
                 border-left: 4px solid #0284c7;
                 border-radius: 6px;
-                padding: 14px 16px;
+                padding: 16px 18px;
                 font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
                 font-size: 12px;
                 line-height: 1.5;
-                max-height: 72vh;
+                max-height: 75vh;
                 overflow-y: auto;
                 box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
             }
@@ -196,9 +196,9 @@
                 display: flex;
                 justify-content: space-between;
                 align-items: center;
-                margin-bottom: 8px;
+                margin-bottom: 10px;
                 border-bottom: 1px solid #e2e8f0;
-                padding-bottom: 6px;
+                padding-bottom: 8px;
             }
             #custom-info-panel a {
                 color: #0284c7;
@@ -214,8 +214,8 @@
                 color: #ffffff;
                 border: none;
                 border-radius: 4px;
-                padding: 3px 8px;
-                font-size: 11px;
+                padding: 4px 10px;
+                font-size: 11.5px;
                 font-weight: 600;
                 cursor: pointer;
                 transition: background 0.2s;
@@ -595,15 +595,15 @@
             <div id="custom-info-container">
                 <div id="custom-info-panel">
                     <div class="panel-header-flex">
-                        <h3 style="font-size: 14px; color: #0369a1; margin: 0;">Painel de Indicadores Urbanos e Saúde</h3>
+                        <h3 style="font-size: 14px; color: #0369a1; margin: 0;">Painel de Indicadores Urbanos e Saúde (São Paulo)</h3>
                         <button id="custom-info-minimize-btn" class="panel-minimize-btn" type="button">Minimizar</button>
                     </div>
                     
                     <div id="custom-info-body">
-                        <p style="margin: 0 0 8px 0;">Este geoportal consolida indicadores espaciais estruturados sob as diretrizes científicas da <strong>The Lancet Series on Urban Design, Transport and Health</strong> e do <strong>Global Observatory of Healthy and Sustainable Cities</strong>, avaliando o impacto do desenho urbano sobre a saúde pública na capital paulista.</p>
+                        <p style="margin: 0 0 10px 0;">Este geoportal consolida indicadores espaciais estruturados sob as diretrizes científicas da <strong>The Lancet Series on Urban Design, Transport and Health</strong> e do <strong>Global Observatory of Healthy and Sustainable Cities</strong>, avaliando o impacto do desenho urbano sobre a saúde pública na capital paulista.</p>
                         
-                        <h4 style="font-size: 12px; color: #1e293b; margin: 8px 0 3px 0;">Resumo dos Indicadores Temáticos:</h4>
-                        <ul style="margin: 0 0 8px 0; padding-left: 18px; font-size: 11.5px;">
+                        <h4 style="font-size: 13px; color: #1e293b; margin: 12px 0 4px 0;">Resumo dos Indicadores Temáticos:</h4>
+                        <ul style="margin: 0 0 10px 0; padding-left: 18px; font-size: 11.5px;">
                             <li><strong>Daily Living (Z-global e Local):</strong> Mede o acesso por caminhada a destinos essenciais de cotidiano (comércio, serviços e transporte) em raios de proximidade. O índice em Z-Score compara São Paulo com o padrão de referência de 25 cidades globais e com a média intraurbana local.</li>
                             <li><strong>Acesso a Alimentos Frescos (500m):</strong> Avalia a proporção da população com cobertura caminhável a feiras, sacolões e mercados de hortifrútis, combatendo desertos alimentares e promovendo segurança nutricional.</li>
                             <li><strong>Caminhabilidade (Parâmetros Local e Global):</strong> Índice composto por densidade de interseções viárias, densidade residencial e diversidade de destinos, mensurando a propensão ao deslocamento a pé e vida ativa.</li>
@@ -611,7 +611,7 @@
                             <li><strong>Rede de Atenção à Saúde (CRS, STS e UBS):</strong> Unidades territoriais e áreas de abrangência das Unidades Básicas de Saúde da SMS-SP para planejamento e vigilância epidemiológica.</li>
                         </ul>
 
-                        <p style="margin: 0 0 8px 0;">
+                        <p style="margin: 0 0 10px 0;">
                             📄 Consulte o desempenho detalhado da capital no 
                             <a href="https://www.healthysustainablecities.org/Sao-Paulo/" target="_blank" rel="noopener noreferrer">Scorecard Oficial de São Paulo (Abrir em nova guia)</a>.
                         </p>
@@ -631,6 +631,75 @@
                             Liu, S., Higgs, C., Arundel, J., Boeing, G., Cerdera, N., Moctezuma, D., Cerin, E., Adlakha, D., Lowe, M. and Giles-Corti, B. (2021), A Generalized Framework for Measuring Pedestrian Accessibility around the World Using Open Data. Geogr Anal. <a href="https://doi.org/10.1111/gean.12290" target="_blank" rel="noopener noreferrer">https://doi.org/10.1111/gean.12290</a><br>
                             This database is made available under the Open Database License: <a href="http://opendatacommons.org/licenses/odbl/1.0/" target="_blank" rel="noopener noreferrer">http://opendatacommons.org/licenses/odbl/1.0/</a>. Any rights in individual contents of the database are licensed under the Database Contents License: <a href="http://opendatacommons.org/licenses/dbcl/1.0/" target="_blank" rel="noopener noreferrer">http://opendatacommons.org/licenses/dbcl/1.0/</a>
                         </div>
+
+                        <!-- Botão Acordeão para a Nota Técnica do Z-Score -->
+                        <button id="zscore-toggle-btn" class="metadata-toggle-btn" type="button">
+                            <i class="fas fa-chevron-down" id="zscore-icon"></i> Nota Técnica: O "Daily Living Z-Score" (Local e Global)
+                        </button>
+                        
+                        <div id="zscore-content" class="metadata-content-block">
+                            <p style="margin: 0 0 6px 0;">O <strong>Z-Score</strong> compara a pontuação de cada hexágono com a média geral de referência global:</p>
+                            <ul style="margin: 0 0 8px 0; padding-left: 18px; font-size: 11.5px;">
+                                <li><strong>Z-Score 0:</strong> Média do estudo internacional.</li>
+                                <li><strong>Z-Score Positivo:</strong> Desempenho acima da média.</li>
+                                <li><strong>Z-Score Negativo:</strong> Desempenho abaixo da média.</li>
+                            </ul>
+                            
+                            <table class="tech-note-table">
+                                <thead>
+                                    <tr>
+                                        <th style="width: 22%;">Z-Score</th>
+                                        <th style="width: 38%;">Interpretação</th>
+                                        <th style="width: 40%;">Implicações na Vida Diária</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>+2.15</strong> (Máximo)</td>
+                                        <td>Padrão muito acima da média global.</td>
+                                        <td>Áreas densas, alta conectividade viária, ampla acessibilidade a destinos e transporte. Estilo de vida ativo e sustentável.</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>-1.12</strong> (Mínimo)</td>
+                                        <td>Padrão abaixo da média global.</td>
+                                        <td>Baixa densidade, dispersão urbana e menor acesso a serviços a pé. Maior dependência de automóveis e vulnerabilidade ao sedentarismo.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <hr style="border: 0; border-top: 1px solid #cbd5f1; margin: 12px 0;">
+
+                        <!-- NOTAS TÉCNICAS E CAMADAS DE CONSULTA (GEOSAMPA) -->
+                        <h3 style="font-size: 13px; color: #0369a1; margin: 0 0 4px 0;">Notas Técnicas e Camadas de Consulta (GeoSampa)</h3>
+                        <p style="margin: 0 0 6px 0; font-size: 11px;">As notas técnicas abaixo descrevem as fontes espaciais municipais adicionais integradas sob demanda no painel:</p>
+                        
+                        <ul style="margin: 0; padding-left: 16px; font-size: 11px;">
+                            <li style="margin-bottom: 4px;">
+                                <strong>Saúde (UBS, Hospitais, UPAs, AMAs, CAPS):</strong> Equipamentos de assistência à saúde pública municipal integrados para vigilância, atendimento de urgência e planejamento territorial. 
+                                (<a href="https://metadados.geosampa.prefeitura.sp.gov.br/geonetwork/srv/por/catalog.search#/search?any=saude" target="_blank" rel="noopener noreferrer">Metadados Saúde</a>)
+                            </li>
+                            <li style="margin-bottom: 4px;">
+                                <strong>Calçadas (PEC):</strong> Calçadas requalificadas ou previstas no Plano Emergencial de Calçadas (Lei nº 14.675/2008). 
+                                (<a href="https://metadados.geosampa.prefeitura.sp.gov.br/geonetwork/srv/por/catalog.search#/search?any=calcada" target="_blank" rel="noopener noreferrer">Metadados PEC</a>)
+                            </li>
+                            <li style="margin-bottom: 4px;">
+                                <strong>Rede Cicloviária:</strong> Infraestrutura viária dedicada à circulação de bicicletas. 
+                                (<a href="https://metadados.geosampa.prefeitura.sp.gov.br/geonetwork/srv/por/catalog.search;jsessionid=E912887B4376D33A8435826D50B88666#/metadata/5d973631-65e5-447d-ab38-e5fb6b07a67b" target="_blank" rel="noopener noreferrer">Metadados Cicloviária</a>)
+                            </li>
+                            <li style="margin-bottom: 4px;">
+                                <strong>Esporte, Lazer e Parques:</strong> Centros esportivos, clubes, estádios, parques e praças públicas. 
+                                (<a href="https://metadados.geosampa.prefeitura.sp.gov.br/geonetwork/srv/por/catalog.search#/search?any=esporte" target="_blank" rel="noopener noreferrer">Metadados Esporte</a>)
+                            </li>
+                            <li style="margin-bottom: 4px;">
+                                <strong>Abastecimento e Alimentos:</strong> Feiras livres, sacolões, mercados municipais e unidades Bom Prato. 
+                                (<a href="https://metadados.geosampa.prefeitura.sp.gov.br/geonetwork/srv/por/catalog.search#/search?any=abastecimento" target="_blank" rel="noopener noreferrer">Metadados Abastecimento</a>)
+                            </li>
+                            <li>
+                                <strong>Vulnerabilidade e Habitação (IPVS e Assentamentos):</strong> Mapeamento do IPVS, favelas, cortiços e loteamentos irregulares. 
+                                (<a href="https://metadados.geosampa.prefeitura.sp.gov.br/geonetwork/srv/por/catalog.search#/search?any=vulnerabilidade" target="_blank" rel="noopener noreferrer">Metadados Vulnerabilidade</a>)
+                            </li>
+                        </ul>
                     </div>
                 </div>
             </div>
@@ -832,7 +901,6 @@
                 // 0. CONFIGURAÇÃO DOS MAPAS-BASE (Voyager, Positron, Google Satélite)
                 // ==========================================
                 if (typeof map !== 'undefined') {
-                    // Adiciona a camada de Satélite do Google
                     var googleSatLayer = new ol.layer.Tile({
                         title: 'Google Satélite',
                         visible: false,
@@ -863,7 +931,6 @@
                         cartoVoyagerLayer = layersArray[1];
                     }
 
-                    // Define o Voyager como padrão inicial visível
                     if (cartoVoyagerLayer) cartoVoyagerLayer.setVisible(true);
                     if (cartoPositronLayer) cartoPositronLayer.setVisible(false);
                     googleSatLayer.setVisible(false);
@@ -888,6 +955,10 @@
                 var metadataToggleBtn = document.getElementById('metadata-toggle-btn');
                 var metadataContent = document.getElementById('metadata-content');
                 var metadataIcon = document.getElementById('metadata-icon');
+
+                var zscoreToggleBtn = document.getElementById('zscore-toggle-btn');
+                var zscoreContent = document.getElementById('zscore-content');
+                var zscoreIcon = document.getElementById('zscore-icon');
 
                 if (infoPanel && minimizeBtn) {
                     minimizeBtn.addEventListener('click', function(e) {
@@ -914,6 +985,19 @@
                         } else {
                             metadataContent.style.display = 'block';
                             metadataIcon.className = 'fas fa-chevron-up';
+                        }
+                    });
+                }
+
+                // Acordeão da Nota Técnica do Z-Score
+                if (zscoreToggleBtn && zscoreContent) {
+                    zscoreToggleBtn.addEventListener('click', function() {
+                        if (zscoreContent.style.display === 'block') {
+                            zscoreContent.style.display = 'none';
+                            zscoreIcon.className = 'fas fa-chevron-down';
+                        } else {
+                            zscoreContent.style.display = 'block';
+                            zscoreIcon.className = 'fas fa-chevron-up';
                         }
                     });
                 }
