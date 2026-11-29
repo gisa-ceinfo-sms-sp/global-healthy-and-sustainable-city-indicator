@@ -363,12 +363,13 @@
                 border-radius: 4px;
             }
             .sidebar-section.floating {
-                position: absolute;
+                position: fixed !important;
                 z-index: 3000;
-                width: 340px;
-                box-shadow: 0 8px 24px rgba(0,0,0,0.22);
-                border: 1px solid #0284c7;
-                padding: 8px;
+                width: 340px !important;
+                box-shadow: 0 8px 24px rgba(0,0,0,0.28);
+                border: 1.5px solid #0284c7;
+                background: #ffffff;
+                padding: 10px;
             }
             .sidebar-section:last-child {
                 border-bottom: none;
@@ -1151,7 +1152,6 @@
         <script src="./styles/Caminhabilidadeparmetrolocal_6_style.js"></script>
         <script src="./styles/Caminhabilidadeparmetroglobal_7_style.js"></script>
         <script src="./styles/Densidadepopulacional_8_style.js"></script>
-        <script src="./styles/CoordenadoriaRegionaldeSade_9_style.js"></script>
         <script src="./styles/SupervisoTcnicadeSade_10_style.js"></script>
         <script src="./styles/readeabrangnciadeUBS_11_style.js"></script>
 
@@ -1160,7 +1160,7 @@
         <script src="./resources/Autolinker.min.js"></script>
         <script src="./resources/qgis2web.js"></script>
 
-        <!-- Scripts de Customização: Mapas-Base, Painel "i", Busca UBS, Gerenciador, Popup Hierárquico e Acordeões Unificados -->
+        <!-- Scripts de Customização: Mapas-Base, Painel "i", Busca UBS, Gerenciador, Popup Hierárquico e Arrastabilidade Estabilizada -->
         <script>
             window.addEventListener('load', function() {
                 // ==========================================
@@ -1633,8 +1633,7 @@
                     }
                 }
 
-                // Lógica de Arrastar Blocos Independentes (Cruzeta)
-               // Lógica de Arrastar Blocos Independentes (Cruzeta)
+                // Lógica de Arrastar Blocos Independentes Estabilizada (Cruzeta)
                 var sections = document.querySelectorAll('.sidebar-section');
                 sections.forEach(function(section) {
                     var handle = section.querySelector('.section-drag-handle');
@@ -1680,9 +1679,8 @@
                     }
                 });
 
-                
                 // ==========================================
-                // 4. ACORDEÕES INTERNOS UNIFICADOS (CLIQUE NO TÍTULO OU NO BOTÃO + / -)
+                // 4. ACORDEÕES INTERNOS UNIFICADOS
                 // ==========================================
                 function setupAccordion(headerId, contentId, btnId) {
                     var headerEl = document.getElementById(headerId);
