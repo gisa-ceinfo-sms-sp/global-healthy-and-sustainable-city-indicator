@@ -2080,7 +2080,7 @@
                         return clean || 'Indicador';
                     }
 
-                  function buildFeatureHtmlTable(feature, layerName, index) {
+                  function buildFeatureHtmlTable(feature, layerName) {
                         var props = feature.getProperties();
                         var rows = '';
                         Object.keys(props).forEach(function(key) {
@@ -2091,14 +2091,7 @@
                             rows += '<tr><th>' + key + '</th><td>' + formattedVal + '</td></tr>';
                         });
                         if (!rows) return '';
-                        
-                        // A primeira camada (index 0) abre expandida; as demais iniciam contraídas
-                        var isOpen = (index === 0) ? ' open' : '';
-                        
-                        return '<details class="popup-layer-details"' + isOpen + '>' +
-                               '<summary class="popup-layer-header">' + layerName + '</summary>' +
-                               '<table>' + rows + '</table>' +
-                               '</details>';
+                        return '<div class="popup-layer-header">' + layerName + '</div><table>' + rows + '</table>';
                     }
 
                     map.on('singleclick', function(evt) {
