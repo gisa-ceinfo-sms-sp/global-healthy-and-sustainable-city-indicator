@@ -1637,7 +1637,7 @@
 
                 setTimeout(buildLocalLayersControl, 400);
 
-                // Comportamento Principal do Painel e Arrastabilidade (Drag) dos Blocos Independentes via Cruzeta
+                // Comportamento Principal do Painel e Arrastabilidade (Drag) dos Blocos Independentes
                 var controlSidebar = document.getElementById('control-sidebar');
                 var sidebarDragHandle = document.getElementById('sidebar-drag-handle');
                 var sidebarToggleBtn = document.getElementById('sidebar-toggle-collapse-btn');
@@ -2080,7 +2080,7 @@
                         return clean || 'Indicador';
                     }
 
-                  function buildFeatureHtmlTable(feature, layerName) {
+                    function buildFeatureHtmlTable(feature, layerName) {
                         var props = feature.getProperties();
                         var rows = '';
                         Object.keys(props).forEach(function(key) {
@@ -2117,11 +2117,10 @@
                                 return a.priority - b.priority;
                             });
 
-                           var fullHtml = '';
+                            var fullHtml = '';
                             hits.forEach(function(item) {
                                 fullHtml += buildFeatureHtmlTable(item.feature, item.name);
                             });
-                            
 
                             if (fullHtml) {
                                 popupContentEl.innerHTML = fullHtml;
