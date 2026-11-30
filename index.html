@@ -2125,8 +2125,8 @@
                             });
 
                             var fullHtml = '';
-                            hits.forEach(function(item, idx) {
-                                fullHtml += buildFeatureHtmlTable(item.feature, item.name, idx);
+                            hits.forEach(function(item) {
+                                fullHtml += buildFeatureHtmlTable(item.feature, item.name);
                             });
                             
 
