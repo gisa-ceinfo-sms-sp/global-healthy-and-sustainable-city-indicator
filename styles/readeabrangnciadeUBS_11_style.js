@@ -4,6 +4,7 @@ var placement = 'point';
 var style_readeabrangnciadeUBS_11 = function(feature, resolution){
     var context = {
         feature: feature,
+        fill: new ol.style.Fill({color: 'rgba(0,0,0,0)'}),
         variables: {}
     };
     
