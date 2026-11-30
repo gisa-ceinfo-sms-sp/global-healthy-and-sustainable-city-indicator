@@ -2,9 +2,7 @@
 
 
 Global indicator data from the Global Healthy and Sustainable City Indicator Study Collaboration
-21 June 2021
-
-https://www.thelancet.com/series-do/urban-design-transport-and-health
+21 June 2021, [Série de artigos “Desenho Urbano, Transporte e Saúde” da revista The Lancet Global Health[(https://www.thelancet.com/series-do/urban-design-transport-and-health))
 
 Output data prepared for analysis of 25 diverse global cities included in the Global Healthy and Sustainable City Indicator Study Collaboration study. The dataset will be described in detail in a forthcoming publication (under review, September 2021).
 Data outputs were generated through use of the global-indicators software tool, designed for this study and available from:
