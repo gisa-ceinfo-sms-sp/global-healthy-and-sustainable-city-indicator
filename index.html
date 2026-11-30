@@ -107,7 +107,7 @@
                 color: #0369a1;
             }
 
-            /* Legenda Retrátil Customizada */
+            /* Legenda Retrátil Customizada (Com 50% de opacidade nas camadas de polígonos) */
             .layer-legend-items {
                 margin-top: 4px;
                 padding-left: 6px;
@@ -116,7 +116,7 @@
                 color: #475569;
             }
             .layer-legend-items img {
-                opacity: 0.9;
+                opacity: 0.5;
                 vertical-align: middle;
                 margin-right: 4px;
             }
@@ -566,6 +566,7 @@
             .wms-legend-container img {
                 max-width: 100%;
                 height: auto;
+                opacity: 0.5; /* Legendas WMS também com 50% de opacidade */
             }
             .wms-remove-x {
                 color: #dc2626;
@@ -992,7 +993,7 @@
                                 </select>
                             </div>
 
-                            <!-- Conteúdo da Aba: Áreas Verdes (Com Arborização e Cobertura Vegetal) -->
+                            <!-- Conteúdo da Aba: Áreas Verdes -->
                             <div id="tab-verde" class="geosampa-tab-content">
                                 <select id="geosampa-select-verde" class="geosampa-layer-select">
                                     <option value="">-- Selecione Áreas Verdes --</option>
@@ -1004,11 +1005,11 @@
                                 </select>
                             </div>
 
-                            <!-- Conteúdo da Aba: Demais Camadas (Com uso_predominante_solo_2014_60) -->
+                            <!-- Conteúdo da Aba: Demais Camadas (Com uso_predominante_solo_2021_simples) -->
                             <div id="tab-demais" class="geosampa-tab-content">
                                 <select id="geosampa-select-demais" class="geosampa-layer-select">
                                     <option value="">-- Selecione Demais Camadas GeoSampa --</option>
-                                    <option value="geoportal:uso_predominante_solo_2014_60">Predominância de Uso do Solo</option>
+                                    <option value="geoportal:uso_predominante_solo_2021_simples">Predominância de Uso do Solo (2021)</option>
                                     <option value="geoportal:Articulacao_Orto_2017">Índice das Ortofotos 2017</option>
                                     <option value="geoportal:Articulacao_Orto_2020">Índice das Ortofotos 2020</option>
                                     <option value="geoportal:Articulacao_Orto_MDC_2004">Índice das Ortofotos 2004 - MDC</option>
@@ -1057,17 +1058,17 @@
                                 <div style="font-size: 10px; color: #64748b; margin-top: 4px;">Processamento local no navegador (SIRGAS 2000 / WGS 84).</div>
                             </div>
 
-                            <!-- 2. Inserção Manual de Serviço OGC (WMS / WFS) no Meio -->
+                            <!-- 2. Inserção Manual de Serviço OGC (WMS / WFS) com Exemplo Real da FUNAI -->
                             <div class="user-layer-box">
                                 <div class="user-layer-subtitle">
                                     <i class="fas fa-globe" style="color: #0284c7;"></i> Inserção Manual de Serviço OGC (WMS / WFS)
                                 </div>
-                                <input type="text" id="user-ogc-url" class="user-text-input" placeholder="URL do serviço (ex: https://.../geoserver/wms)">
-                                <input type="text" id="user-ogc-layer" class="user-text-input" placeholder="Nome técnico da camada (ex: workspace:camada)">
+                                <input type="text" id="user-ogc-url" class="user-text-input" value="https://geoserver.funai.gov.br/geoserver/Funai/wfs" placeholder="URL do serviço (ex: https://.../geoserver/wfs)">
+                                <input type="text" id="user-ogc-layer" class="user-text-input" value="Funai:tis_poligonais" placeholder="Nome técnico (ex: Funai:tis_poligonais)">
                                 <div style="display: flex; gap: 5px; align-items: center;">
                                     <select id="user-ogc-type" class="user-text-input" style="width: 85px; margin-bottom: 0; padding: 4px;">
+                                        <option value="WFS" selected>WFS</option>
                                         <option value="WMS">WMS</option>
-                                        <option value="WFS">WFS</option>
                                     </select>
                                     <button id="user-ogc-add-btn" type="button" style="flex: 1; background: #0284c7; color: #ffffff; border: none; border-radius: 4px; padding: 5px 8px; cursor: pointer; font-size: 11px; font-weight: 600;">Conectar Camada</button>
                                 </div>
@@ -1144,7 +1145,32 @@
         <script src="./layers/SupervisoTcnicadeSade_10.js"></script>
         <script src="./layers/readeabrangnciadeUBS_11.js"></script>
 
-        <!-- Estilos das Camadas Locais -->
+        <!-- Estilos das Camadas Locais (Aplicando 50% de opacidade/transparência nas camadas de polígonos) -->
+        <script>
+            window.addEventListener('load', function() {
+                setTimeout(function() {
+                    var polygonLayersList = [
+                        typeof lyr_DailyLivingZglobal_1 !== 'undefined' ? lyr_DailyLivingZglobal_1 : null,
+                        typeof lyr_DailyLivinglocal_2 !== 'undefined' ? lyr_DailyLivinglocal_2 : null,
+                        typeof lyr_Populaosemacessoalimentosfrescosem500metros_4 !== 'undefined' ? lyr_Populaosemacessoalimentosfrescosem500metros_4 : null,
+                        typeof lyr_Escoredeacessoalimentosfrescosem500metros_5 !== 'undefined' ? lyr_Escoredeacessoalimentosfrescosem500metros_5 : null,
+                        typeof lyr_Caminhabilidadeparmetrolocal_6 !== 'undefined' ? lyr_Caminhabilidadeparmetrolocal_6 : null,
+                        typeof lyr_Caminhabilidadeparmetroglobal_7 !== 'undefined' ? lyr_Caminhabilidadeparmetroglobal_7 : null,
+                        typeof lyr_Densidadepopulacional_8 !== 'undefined' ? lyr_Densidadepopulacional_8 : null,
+                        typeof lyr_CoordenadoriaRegionaldeSade_9 !== 'undefined' ? lyr_CoordenadoriaRegionaldeSade_9 : null,
+                        typeof lyr_SupervisoTcnicadeSade_10 !== 'undefined' ? lyr_SupervisoTcnicadeSade_10 : null,
+                        typeof lyr_readeabrangnciadeUBS_11 !== 'undefined' ? lyr_readeabrangnciadeUBS_11 : null
+                    ];
+
+                    polygonLayersList.forEach(function(lyr) {
+                        if (lyr && typeof lyr.setOpacity === 'function') {
+                            lyr.setOpacity(0.5);
+                        }
+                    });
+                }, 300);
+            });
+        </script>
+
         <script src="./styles/DailyLivingZglobal_1_style.js"></script>
         <script src="./styles/DailyLivinglocal_2_style.js"></script>
         <script src="./styles/Populaosemacessoalimentosfrescosem500metros_4_style.js"></script>
@@ -1161,7 +1187,7 @@
         <script src="./resources/Autolinker.min.js"></script>
         <script src="./resources/qgis2web.js"></script>
 
-        <!-- Scripts de Customização: Mapas-Base, Painel "i", Busca UBS, Gerenciador, Popup Hierárquico e Arrastabilidade Estabilizada -->
+        <!-- Scripts de Customização: Mapas-Base, Painel "i", Busca UBS, Gerenciador, Popup Hierárquico Completo e Arrastabilidade Estabilizada -->
         <script>
             window.addEventListener('load', function() {
                 // ==========================================
@@ -1782,7 +1808,7 @@
                     'geoportal:GEOSAMPA_v_praca_largo': 'https://metadados.geosampa.prefeitura.sp.gov.br/geonetwork/srv/por/catalog.search#/search?any=praca',
                     'geoportal:arvore': 'https://metadados.geosampa.prefeitura.sp.gov.br/geonetwork/srv/por/catalog.search#/search?any=arborizacao',
                     'geoportal:cobertura_vegetal': 'https://metadados.geosampa.prefeitura.sp.gov.br/geonetwork/srv/por/catalog.search#/search?any=cobertura%20vegetal',
-                    'geoportal:uso_predominante_solo_2014_60': 'https://metadados.geosampa.prefeitura.sp.gov.br/geonetwork/srv/por/catalog.search#/search?any=uso%20do%20solo',
+                    'geoportal:uso_predominante_solo_2021_simples': 'https://metadados.geosampa.prefeitura.sp.gov.br/geonetwork/srv/por/catalog.search#/metadata/73e0158b-2ec0-485c-b609-300f604afae7',
                     'geoportal:equipamento_esporte_centro_esportivo': 'https://metadados.geosampa.prefeitura.sp.gov.br/geonetwork/srv/por/catalog.search#/search?any=centro%20esportivo',
                     'geoportal:equipamento_esporte_clubes': 'https://metadados.geosampa.prefeitura.sp.gov.br/geonetwork/srv/por/catalog.search#/search?any=clube',
                     'geoportal:equipamento_esporte_clubesdacomunidade': 'https://metadados.geosampa.prefeitura.sp.gov.br/geonetwork/srv/por/catalog.search#/search?any=clube%20da%20comunidade',
@@ -1827,7 +1853,7 @@
                     'geoportal:area_risco_geologico',
                     'geoportal:mancha_inundacao_100',
                     'geoportal:risco_hidrologico',
-                    'geoportal:uso_predominante_solo_2014_60',
+                    'geoportal:uso_predominante_solo_2021_simples',
                     'geoportal:cobertura_vegetal',
                     'geoportal:habi_acao_regularizacao2geosampa',
                     'geoportal:habi_cortico2geosampa',
@@ -1975,7 +2001,7 @@
                 }
 
                 // ==========================================
-                // 7. POP-UP HIERÁRQUICO DE INFORMAÇÕES
+                // 7. POP-UP HIERÁRQUICO DE INFORMAÇÕES (Com AAUBS, STS, CRS e Indicadores)
                 // ==========================================
                 setTimeout(function() {
                     if (typeof map === 'undefined') return;
