@@ -2098,7 +2098,6 @@
                         if (document.querySelector('.tooltip-measure')) return;
 
                         var hits = [];
-                        // Definimos hitTolerance de 6 pixels para facilitar a seleção interna dos polígonos
                         map.forEachFeatureAtPixel(evt.pixel, function(feature, layer) {
                             if (!layer) return;
                             var title = layer.get('title') || '';
@@ -2110,7 +2109,7 @@
                                 priority: getLayerPriority(layer),
                                 name: getCleanLayerName(layer)
                             });
-                        }, { hitTolerance: 6 });
+                        }, { hitTolerance: 3 });
 
                         if (hits.length > 0 && popupContentEl && targetOverlay) {
                             hits.sort(function(a, b) {
