@@ -2080,7 +2080,7 @@
                         return clean || 'Indicador';
                     }
 
-                   function buildFeatureHtmlTable(feature, layerName) {
+                  function buildFeatureHtmlTable(feature, layerName, index) {
                         var props = feature.getProperties();
                         var rows = '';
                         Object.keys(props).forEach(function(key) {
@@ -2091,7 +2091,14 @@
                             rows += '<tr><th>' + key + '</th><td>' + formattedVal + '</td></tr>';
                         });
                         if (!rows) return '';
-                        return '<div class="popup-layer-header">' + layerName + '</div><table>' + rows + '</table>';
+                        
+                        // A primeira camada (index 0) abre expandida; as demais iniciam contraídas
+                        var isOpen = (index === 0) ? ' open' : '';
+                        
+                        return '<details class="popup-layer-details"' + isOpen + '>' +
+                               '<summary class="popup-layer-header">' + layerName + '</summary>' +
+                               '<table>' + rows + '</table>' +
+                               '</details>';
                     }
 
                     map.on('singleclick', function(evt) {
@@ -2118,9 +2125,10 @@
                             });
 
                             var fullHtml = '';
-                            hits.forEach(function(item) {
-                                fullHtml += buildFeatureHtmlTable(item.feature, item.name);
+                            hits.forEach(function(item, idx) {
+                                fullHtml += buildFeatureHtmlTable(item.feature, item.name, idx);
                             });
+                            
 
                             if (fullHtml) {
                                 popupContentEl.innerHTML = fullHtml;
