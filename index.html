@@ -876,6 +876,12 @@
                                 <label class="basemap-option">
                                     <input type="radio" name="basemap-radio" value="google-sat"> Google Satélite (Imagem)
                                 </label>
+                                <label class="basemap-option">
+                                    <input type="radio" name="basemap-radio" value="google-roads"> Google Ruas (POI)
+                                </label>
+                                <label class="basemap-option">
+                                    <input type="radio" name="basemap-radio" value="osm"> OpenStreetMap (OSM)
+                                </label>
                             </div>
                         </div>
                     </div>
@@ -1005,7 +1011,7 @@
                                 </select>
                             </div>
 
-                            <!-- Conteúdo da Aba: Demais Camadas (Com uso_predominante_solo_2021_simples) -->
+                            <!-- Conteúdo da Aba: Demais Camadas -->
                             <div id="tab-demais" class="geosampa-tab-content">
                                 <select id="geosampa-select-demais" class="geosampa-layer-select">
                                     <option value="">-- Selecione Demais Camadas GeoSampa --</option>
@@ -1058,17 +1064,17 @@
                                 <div style="font-size: 10px; color: #64748b; margin-top: 4px;">Processamento local no navegador (SIRGAS 2000 / WGS 84).</div>
                             </div>
 
-                            <!-- 2. Inserção Manual de Serviço OGC (WMS / WFS) com Exemplo Real da FUNAI -->
+                            <!-- 2. Inserção Manual de Serviço OGC (WMS / WFS) Limpo -->
                             <div class="user-layer-box">
                                 <div class="user-layer-subtitle">
                                     <i class="fas fa-globe" style="color: #0284c7;"></i> Inserção Manual de Serviço OGC (WMS / WFS)
                                 </div>
-                                <input type="text" id="user-ogc-url" class="user-text-input" value="https://geoserver.funai.gov.br/geoserver/Funai/wfs" placeholder="URL do serviço (ex: https://.../geoserver/wfs)">
-                                <input type="text" id="user-ogc-layer" class="user-text-input" value="Funai:tis_poligonais" placeholder="Nome técnico (ex: Funai:tis_poligonais)">
+                                <input type="text" id="user-ogc-url" class="user-text-input" placeholder="URL do serviço (ex: https://.../geoserver/wms)">
+                                <input type="text" id="user-ogc-layer" class="user-text-input" placeholder="Nome técnico da camada (ex: workspace:camada)">
                                 <div style="display: flex; gap: 5px; align-items: center;">
                                     <select id="user-ogc-type" class="user-text-input" style="width: 85px; margin-bottom: 0; padding: 4px;">
-                                        <option value="WFS" selected>WFS</option>
                                         <option value="WMS">WMS</option>
+                                        <option value="WFS">WFS</option>
                                     </select>
                                     <button id="user-ogc-add-btn" type="button" style="flex: 1; background: #0284c7; color: #ffffff; border: none; border-radius: 4px; padding: 5px 8px; cursor: pointer; font-size: 11px; font-weight: 600;">Conectar Camada</button>
                                 </div>
@@ -1187,13 +1193,14 @@
         <script src="./resources/Autolinker.min.js"></script>
         <script src="./resources/qgis2web.js"></script>
 
-        <!-- Scripts de Customização: Mapas-Base, Painel "i", Busca UBS, Gerenciador, Popup Hierárquico Completo e Arrastabilidade Estabilizada -->
+        <!-- Scripts de Customização: Mapas-Base (OSM, Google Ruas, Satélite, Carto), Painel "i", Busca UBS, Gerenciador, Popup Hierárquico e Arrastabilidade Estabilizada -->
         <script>
             window.addEventListener('load', function() {
                 // ==========================================
-                // 0. CONFIGURAÇÃO DOS MAPAS-BASE
+                // 0. CONFIGURAÇÃO DOS MAPAS-BASE (CARTO, GOOGLE, OSM)
                 // ==========================================
                 if (typeof map !== 'undefined') {
+                    // Camada Google Satélite
                     var googleSatLayer = new ol.layer.Tile({
                         title: 'Google Satélite',
                         visible: false,
@@ -1203,6 +1210,25 @@
                         })
                     });
                     map.getLayers().insertAt(0, googleSatLayer);
+
+                    // Camada Google Ruas
+                    var googleRoadsLayer = new ol.layer.Tile({
+                        title: 'Google Ruas',
+                        visible: false,
+                        source: new ol.source.XYZ({
+                            url: 'https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}',
+                            maxZoom: 20
+                        })
+                    });
+                    map.getLayers().insertAt(0, googleRoadsLayer);
+
+                    // Camada OpenStreetMap (OSM)
+                    var osmLyr = new ol.layer.Tile({
+                        title: 'OpenStreetMap',
+                        visible: false,
+                        source: new ol.source.OSM()
+                    });
+                    map.getLayers().insertAt(0, osmLyr);
 
                     var layersArray = map.getLayers().getArray();
                     var cartoVoyagerLayer = null;
@@ -1220,13 +1246,15 @@
                         }
                     });
 
-                    if (!cartoVoyagerLayer && layersArray.length > 1) {
-                        cartoVoyagerLayer = layersArray[1];
+                    if (!cartoVoyagerLayer && layersArray.length > 3) {
+                        cartoVoyagerLayer = layersArray[3];
                     }
 
                     if (cartoVoyagerLayer) cartoVoyagerLayer.setVisible(true);
                     if (cartoPositronLayer) cartoPositronLayer.setVisible(false);
                     googleSatLayer.setVisible(false);
+                    googleRoadsLayer.setVisible(false);
+                    osmLyr.setVisible(false);
 
                     var basemapRadios = document.querySelectorAll('input[name="basemap-radio"]');
                     basemapRadios.forEach(function(radio) {
@@ -1235,6 +1263,8 @@
                             if (cartoVoyagerLayer) cartoVoyagerLayer.setVisible(val === 'voyager');
                             if (cartoPositronLayer) cartoPositronLayer.setVisible(val === 'positron');
                             googleSatLayer.setVisible(val === 'google-sat');
+                            googleRoadsLayer.setVisible(val === 'google-roads');
+                            osmLyr.setVisible(val === 'osm');
                         });
                     });
                 }
@@ -1530,7 +1560,7 @@
                     var layers = map.getLayers().getArray();
                     layers.forEach(function(layer) {
                         var rawTitle = layer.get('title');
-                        if (!rawTitle || rawTitle.indexOf('GeoSampa') !== -1 || rawTitle.indexOf('Google') !== -1 || rawTitle.indexOf('Carto') !== -1 || layer.get('isUserLayer')) return;
+                        if (!rawTitle || rawTitle.indexOf('GeoSampa') !== -1 || rawTitle.indexOf('Google') !== -1 || rawTitle.indexOf('Carto') !== -1 || rawTitle.indexOf('OpenStreetMap') !== -1 || layer.get('isUserLayer')) return;
                         
                         var tempDiv = document.createElement('div');
                         tempDiv.innerHTML = rawTitle;
