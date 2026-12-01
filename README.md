@@ -26,8 +26,12 @@ Z-Score	Interpretação	Implicações na Vida Diária
 -1.12 (Mínimo)	Pontuação abaixo da média global.	Bairros com planejamento deficiente. Baixa densidade, pouca conectividade (subúrbios dispersos) e baixo acesso a destinos/transporte. Alta dependência de veículos particulares, aumentando sedentarismo e poluição[cite: 27].
 Em resumo, o intervalo mostra que São Paulo contém, simultaneamente, bolsões de excelência urbana comparáveis aos melhores padrões globais (Z-score 2.15) e extensas áreas de exclusão ou planejamento de baixa qualidade (Z-score -1.12) que promovem estilos de vida pouco saudáveis[cite: 27].
 
+<img width="1878" height="923" alt="image" src="https://github.com/user-attachments/assets/d0b7b832-4c83-4452-9986-eb8f2c4ccc95" />
+
 <img width="1879" height="925" alt="image" src="https://github.com/user-attachments/assets/339210f7-2a4a-41e7-81c2-125b4b3cc9fb" />
 
 <img width="1879" height="925" alt="image" src="https://github.com/user-attachments/assets/820f8e86-445b-4164-a40d-3701638eea85" />
 
 <img width="1877" height="925" alt="image" src="https://github.com/user-attachments/assets/8e8e14a9-f204-473b-bd6d-5b6ac0c7f926" />
+
+[Mapa](https://gisa-ceinfo-sms-sp.github.io/global-healthy-and-sustainable-city-indicator/)
