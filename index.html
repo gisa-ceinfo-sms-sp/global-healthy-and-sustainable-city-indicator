@@ -880,6 +880,9 @@
                                     <input type="radio" name="basemap-radio" value="google-roads"> Google Ruas (POI)
                                 </label>
                                 <label class="basemap-option">
+                                    <input type="radio" name="basemap-radio" value="google-traffic"> Google Tráfego
+                                </label>
+                                <label class="basemap-option">
                                     <input type="radio" name="basemap-radio" value="osm"> OpenStreetMap (OSM)
                                 </label>
                             </div>
@@ -1222,6 +1225,18 @@
                     });
                     map.getLayers().insertAt(0, googleRoadsLayer);
 
+                    // Camada Google Tráfego (exemplo de URL com parâmetro de tráfego integrado)
+                    var googleTrafficLayer = new ol.layer.Tile({
+                    title: 'Google Tráfego',
+                    visible: false,
+                    source: new ol.source.XYZ({
+                    url: 'https://mt1.google.com/vt/lyrs=m@221097413,traffic&x={x}&y={y}&z={z}',
+                    maxZoom: 20
+                        })
+                    });
+                    map.getLayers().insertAt(0, googleTrafficLayer);
+
+                    
                     // Camada OpenStreetMap (OSM)
                     var osmLyr = new ol.layer.Tile({
                         title: 'OpenStreetMap',
