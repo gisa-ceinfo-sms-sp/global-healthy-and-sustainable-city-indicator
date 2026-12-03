@@ -868,10 +868,10 @@
                         <div class="sidebar-section-content" id="content-section-basemap">
                             <div style="display: flex; flex-direction: column; gap: 4px;">
                                 <label class="basemap-option">
-                                    <input type="radio" name="basemap-radio" value="voyager" checked> CARTO Voyager
+                                    <input type="radio" name="basemap-radio" value="voyager"> CARTO Voyager
                                 </label>
                                 <label class="basemap-option">
-                                    <input type="radio" name="basemap-radio" value="positron"> CARTO Positron (Claro)
+                                    <input type="radio" name="basemap-radio" value="positron" checked> CARTO Positron (Claro)
                                 </label>
                                 <label class="basemap-option">
                                     <input type="radio" name="basemap-radio" value="google-sat"> Google Satélite (Imagem)
@@ -1266,8 +1266,8 @@
                         cartoVoyagerLayer = layersArray[3];
                     }
 
-                    if (cartoVoyagerLayer) cartoVoyagerLayer.setVisible(true);
-                    if (cartoPositronLayer) cartoPositronLayer.setVisible(false);
+                    if (cartoVoyagerLayer) cartoVoyagerLayer.setVisible(false);
+                    if (cartoPositronLayer) cartoPositronLayer.setVisible(true);
                     googleSatLayer.setVisible(false);
                     googleRoadsLayer.setVisible(false);
                     osmLyr.setVisible(false);
