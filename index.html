@@ -2367,7 +2367,7 @@
 
                            } else if (serviceType === 'WFS') {
                             var separator = serviceUrl.indexOf('?') !== -1 ? '&' : '?';
-                            var wfsRequestUrl = serviceUrl + separator + 'service=WFS&version=2.0.0&request=GetFeature&typeNames=' + encodeURIComponent(layerParam) + '&outputFormat=application/json&srsName=EPSG:31985';
+                            var wfsRequestUrl = serviceUrl + separator + 'service=WFS&version=2.0.0&request=GetFeature&typeNames=' + encodeURIComponent(layerParam) + '&outputFormat=application/json&srsName=EPSG:3857';
 
                             var extWfsSource = new ol.source.Vector({
                                 format: new ol.format.GeoJSON(),
